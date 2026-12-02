@@ -39,7 +39,7 @@ async function fileToResizedDataUrl(file: File, max = 192): Promise<string> {
 }
 
 export default function UserMenu() {
-  const { user, avatarUrl, signOut, setAvatar } = useAuth();
+  const { user, username, avatarUrl, signOut, setAvatar } = useAuth();
   const fileRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
 
@@ -91,7 +91,48 @@ export default function UserMenu() {
     }
   };
 
+  const displayName = username ?? user.email ?? 'Account';
+
   return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
+    {/* Who is signed in — playlists/favorites are per account, so make it visible. */}
+    <div style={{ minWidth: 0, fontFamily: 'var(--font-cormorant, Georgia, serif)' }}>
+      <div style={{
+        fontSize: '0.6rem', letterSpacing: '0.3em', textTransform: 'uppercase',
+        color: 'var(--gold-dim)', marginBottom: '2px',
+      }}>
+        Signed in as
+      </div>
+      {username ? (
+        <Link
+          href={`/u/${encodeURIComponent(username)}`}
+          title="View your profile"
+          style={{
+            display: 'block', fontSize: '0.95rem', fontWeight: 700,
+            color: 'var(--gold-bright)', textDecoration: 'none',
+            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+          }}
+        >
+          {displayName}
+        </Link>
+      ) : (
+        <div style={{
+          fontSize: '0.95rem', fontWeight: 700, color: 'var(--gold-bright)',
+          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+        }}>
+          {displayName}
+        </div>
+      )}
+      {username && user.email && (
+        <div title={user.email} style={{
+          fontSize: '0.78rem', color: 'var(--cream-muted)',
+          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+        }}>
+          {user.email}
+        </div>
+      )}
+    </div>
+
     <div className="user-menu" style={{
       display: 'inline-flex', alignItems: 'center', gap: '8px',
       fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.78rem',
@@ -150,6 +191,7 @@ export default function UserMenu() {
           <line x1="21" y1="12" x2="9" y2="12" />
         </svg>
       </button>
+    </div>
     </div>
   );
 }
