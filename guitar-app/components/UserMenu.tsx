@@ -1,11 +1,10 @@
 'use client';
 
-import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth';
 import NotificationBell from './NotificationBell';
 
-function UserIcon({ size = 18 }: { size?: number }) {
+export function UserIcon({ size = 18 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -24,24 +23,17 @@ function UserIcon({ size = 18 }: { size?: number }) {
   );
 }
 
-async function fileToResizedDataUrl(file: File, max = 192): Promise<string> {
-  const bitmap = await createImageBitmap(file);
-  const ratio = Math.min(max / bitmap.width, max / bitmap.height, 1);
-  const w = Math.max(1, Math.round(bitmap.width * ratio));
-  const h = Math.max(1, Math.round(bitmap.height * ratio));
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas 2D context unavailable');
-  ctx.drawImage(bitmap, 0, 0, w, h);
-  return canvas.toDataURL('image/jpeg', 0.85);
+function GearIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+    </svg>
+  );
 }
 
 export default function UserMenu() {
-  const { user, username, avatarUrl, signOut, setAvatar } = useAuth();
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
+  const { user, username, displayName, avatarUrl, signOut } = useAuth();
 
   if (!user) {
     const base: React.CSSProperties = {
@@ -64,7 +56,7 @@ export default function UserMenu() {
         <Link href="/register" style={{
           ...base,
           border: '1px solid var(--gold-border-mid)',
-          background: 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+          background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
           color: 'var(--gold-bright)', fontWeight: 600,
         }}>
           Sign Up
@@ -73,125 +65,111 @@ export default function UserMenu() {
     );
   }
 
-  const onPick = () => fileRef.current?.click();
-
-  const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    if (!file.type.startsWith('image/')) return;
-    setBusy(true);
-    try {
-      const dataUrl = await fileToResizedDataUrl(file, 192);
-      await setAvatar(dataUrl);
-    } catch (err) {
-      console.error('Avatar update failed', err);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const displayName = username ?? user.email ?? 'Account';
+  const name = displayName ?? user.email ?? 'Account';
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
-    {/* Who is signed in — playlists/favorites are per account, so make it visible. */}
-    <div style={{ minWidth: 0, fontFamily: 'var(--font-cormorant, Georgia, serif)' }}>
-      <div style={{
-        fontSize: '0.6rem', letterSpacing: '0.3em', textTransform: 'uppercase',
-        color: 'var(--gold-dim)', marginBottom: '2px',
-      }}>
-        Signed in as
-      </div>
-      {username ? (
+      {/* Who is signed in — playlists/favorites are per account, so make it visible. */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
         <Link
-          href={`/u/${encodeURIComponent(username)}`}
-          title="View your profile"
+          href="/settings"
+          title="Settings — change your picture"
+          aria-label="Settings"
           style={{
-            display: 'block', fontSize: '0.95rem', fontWeight: 700,
-            color: 'var(--gold-bright)', textDecoration: 'none',
-            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+            width: '40px', height: '40px', borderRadius: '50%', flex: '0 0 auto',
+            border: '1px solid var(--gold-border-mid)',
+            background: avatarUrl
+              ? `center/cover no-repeat url(${avatarUrl})`
+              : 'linear-gradient(135deg, rgba(var(--accent-rgb),0.145), rgba(var(--accent-rgb),0.025))',
+            color: 'var(--gold-bright)',
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+            overflow: 'hidden',
           }}
         >
-          {displayName}
+          {!avatarUrl && <UserIcon size={19} />}
         </Link>
-      ) : (
-        <div style={{
-          fontSize: '0.95rem', fontWeight: 700, color: 'var(--gold-bright)',
-          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-        }}>
-          {displayName}
+        <div style={{ minWidth: 0, fontFamily: 'var(--font-cormorant, Georgia, serif)' }}>
+          <div style={{
+            fontSize: '0.58rem', letterSpacing: '0.3em', textTransform: 'uppercase',
+            color: 'var(--gold-dim)',
+          }}>
+            Signed in as
+          </div>
+          {username ? (
+            <Link
+              href={`/u/${encodeURIComponent(username)}`}
+              title="View your profile"
+              style={{
+                display: 'block', fontSize: '0.95rem', fontWeight: 700,
+                color: 'var(--gold-bright)', textDecoration: 'none',
+                overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+              }}
+            >
+              {name}
+            </Link>
+          ) : (
+            <div style={{
+              fontSize: '0.95rem', fontWeight: 700, color: 'var(--gold-bright)',
+              overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+            }}>
+              {name}
+            </div>
+          )}
+          {user.email && (
+            <div title={user.email} style={{
+              fontSize: '0.74rem', color: 'var(--cream-muted)',
+              overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+            }}>
+              {user.email}
+            </div>
+          )}
         </div>
-      )}
-      {username && user.email && (
-        <div title={user.email} style={{
-          fontSize: '0.78rem', color: 'var(--cream-muted)',
-          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-        }}>
-          {user.email}
-        </div>
-      )}
-    </div>
+      </div>
 
-    <div className="user-menu" style={{
-      display: 'inline-flex', alignItems: 'center', gap: '8px',
-      fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.78rem',
-      letterSpacing: '0.16em', textTransform: 'uppercase',
-    }}>
-      <NotificationBell />
+      <div className="user-menu" style={{
+        display: 'flex', alignItems: 'center', gap: '8px',
+        fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.74rem',
+        letterSpacing: '0.14em', textTransform: 'uppercase',
+      }}>
+        <NotificationBell />
 
-      <button
-        type="button"
-        onClick={onPick}
-        disabled={busy}
-        title="Change profile picture"
-        aria-label="Change profile picture"
-        style={{
-          width: '36px', height: '36px', borderRadius: '50%',
-          padding: 0, cursor: busy ? 'wait' : 'pointer',
-          border: '1px solid var(--gold-border-mid)',
-          background: avatarUrl
-            ? `center/cover no-repeat url(${avatarUrl})`
-            : 'linear-gradient(135deg, rgba(13,148,136,0.145), rgba(13,148,136,0.025))',
-          color: 'var(--gold-bright)',
-          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-          overflow: 'hidden', flex: '0 0 auto',
-          opacity: busy ? 0.6 : 1,
-        }}
-      >
-        {!avatarUrl && <UserIcon size={18} />}
-      </button>
+        <Link
+          href="/settings"
+          title="Settings"
+          style={{
+            flex: '1 1 auto', minWidth: 0,
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+            padding: '7px 10px',
+            border: '1px solid var(--gold-border-mid)',
+            background: 'rgba(var(--accent-rgb),0.06)',
+            color: 'var(--gold-bright)', textDecoration: 'none', fontWeight: 600,
+          }}
+        >
+          <GearIcon size={15} /> Settings
+        </Link>
 
-      <input
-        ref={fileRef}
-        type="file"
-        accept="image/*"
-        onChange={onFile}
-        style={{ display: 'none' }}
-      />
-
-      <button
-        onClick={signOut}
-        title="Sign out"
-        aria-label="Sign out"
-        className="um-signout"
-        style={{
-          padding: '7px 12px', cursor: 'pointer', flex: '0 0 auto',
-          border: '1px solid var(--gold-border-mid)',
-          background: 'rgba(224,72,72,0.08)',
-          color: '#ff8080',
-          fontFamily: 'inherit', fontSize: 'inherit', letterSpacing: 'inherit', textTransform: 'inherit',
-          display: 'inline-flex', alignItems: 'center', gap: '6px',
-          fontWeight: 600,
-        }}
-      >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-          <polyline points="16 17 21 12 16 7" />
-          <line x1="21" y1="12" x2="9" y2="12" />
-        </svg>
-      </button>
-    </div>
+        <button
+          onClick={signOut}
+          title="Sign out"
+          aria-label="Sign out"
+          className="um-signout"
+          style={{
+            padding: '7px 12px', cursor: 'pointer', flex: '0 0 auto',
+            border: '1px solid var(--gold-border-mid)',
+            background: 'rgba(224,72,72,0.08)',
+            color: 'var(--red-tuning)',
+            fontFamily: 'inherit', fontSize: 'inherit', letterSpacing: 'inherit', textTransform: 'inherit',
+            display: 'inline-flex', alignItems: 'center', gap: '6px',
+            fontWeight: 600,
+          }}
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </button>
+      </div>
     </div>
   );
 }

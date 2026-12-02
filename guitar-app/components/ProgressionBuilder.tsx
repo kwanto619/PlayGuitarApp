@@ -45,7 +45,7 @@ function GoldBtn({ children, onClick, disabled, variant = 'primary', style }: {
   variant?: 'primary' | 'ghost' | 'danger'; style?: React.CSSProperties;
 }) {
   const v: Record<string, React.CSSProperties> = {
-    primary: { borderColor: 'var(--gold-border-mid)', background: 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))', color: 'var(--gold-bright)' },
+    primary: { borderColor: 'var(--gold-border-mid)', background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))', color: 'var(--gold-bright)' },
     ghost:   { borderColor: 'var(--gold-border)', background: 'transparent', color: 'var(--cream-muted)' },
     danger:  { borderColor: 'rgba(224,72,72,0.4)', background: 'rgba(224,72,72,0.07)', color: 'var(--red-tuning)' },
   };
@@ -269,7 +269,7 @@ function ProgressionCard({ prog, onClick, index }: { prog: Progression; onClick:
         border: `1px solid ${hovered ? 'var(--gold)' : 'var(--gold-border)'}`,
         padding: '22px', cursor: 'pointer',
         transform: hovered ? 'translateY(-3px)' : 'none',
-        boxShadow: hovered ? '0 12px 40px rgba(23,58,54,0.06), 0 0 0 1px rgba(0,196,180,0.1)' : '0 2px 8px rgba(23,58,54,0.04)',
+        boxShadow: hovered ? '0 12px 40px rgba(23,58,54,0.06), 0 0 0 1px rgba(var(--accent2-rgb),0.1)' : '0 2px 8px rgba(23,58,54,0.04)',
         transition: 'border-color 0.2s, transform 0.2s, box-shadow 0.2s',
       }}
     >
@@ -278,7 +278,7 @@ function ProgressionCard({ prog, onClick, index }: { prog: Progression; onClick:
       </div>
       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '12px' }}>
         {prog.chords.map((c, i) => (
-          <span key={i} style={{ padding: '3px 10px', fontSize: '0.82rem', fontWeight: 600, border: '1px solid var(--gold-border-mid)', background: 'rgba(0,196,180,0.06)', color: 'var(--gold-bright)' }}>
+          <span key={i} style={{ padding: '3px 10px', fontSize: '0.82rem', fontWeight: 600, border: '1px solid var(--gold-border-mid)', background: 'rgba(var(--accent2-rgb),0.06)', color: 'var(--gold-bright)' }}>
             {c}
           </span>
         ))}
@@ -432,8 +432,8 @@ function BuilderView({
                           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px',
                           padding: '14px 18px',
                           border: `2px solid ${currentChord === idx ? 'var(--gold-bright)' : 'var(--gold-border)'}`,
-                          background: currentChord === idx ? 'rgba(0,232,213,0.12)' : 'var(--bg-surface)',
-                          boxShadow: currentChord === idx ? '0 0 20px rgba(0,232,213,0.28)' : 'none',
+                          background: currentChord === idx ? 'rgba(var(--accent3-rgb),0.12)' : 'var(--bg-surface)',
+                          boxShadow: currentChord === idx ? '0 0 20px rgba(var(--accent3-rgb),0.28)' : 'none',
                           cursor: 'pointer', color: 'var(--cream)',
                           minWidth: '76px',
                         }}
@@ -467,7 +467,7 @@ function BuilderView({
                 exit={{ opacity: 0, y: 8 }}
                 style={{
                   marginTop: '12px', padding: '12px',
-                  background: 'rgba(0,196,180,0.08)', border: '1px solid var(--gold-border-mid)',
+                  background: 'rgba(var(--accent2-rgb),0.08)', border: '1px solid var(--gold-border-mid)',
                   display: 'flex', gap: '14px', alignItems: 'center', flexShrink: 0,
                 }}
               >
@@ -533,7 +533,7 @@ function BuilderView({
                       padding: '7px 11px', minHeight: '38px', minWidth: '42px',
                       fontSize: '0.88rem', fontWeight: 600, cursor: 'pointer',
                       border: `1px solid ${active ? 'var(--gold)' : 'var(--gold-border)'}`,
-                      background: active ? 'rgba(0,196,180,0.18)' : 'transparent',
+                      background: active ? 'rgba(var(--accent2-rgb),0.18)' : 'transparent',
                       color: active ? 'var(--gold-bright)' : 'var(--cream-muted)',
                     }}
                   >
@@ -557,7 +557,7 @@ function BuilderView({
                       padding: '6px 11px', minHeight: '34px',
                       fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.05em', cursor: 'pointer',
                       border: `1px solid ${active ? 'var(--gold)' : 'var(--gold-border)'}`,
-                      background: active ? 'rgba(0,196,180,0.18)' : 'transparent',
+                      background: active ? 'rgba(var(--accent2-rgb),0.18)' : 'transparent',
                       color: active ? 'var(--gold-bright)' : 'var(--cream-muted)',
                     }}
                   >
@@ -575,7 +575,7 @@ function BuilderView({
                 padding: '12px 26px', minHeight: '48px', width: '100%',
                 fontSize: '0.95rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase',
                 cursor: 'pointer', border: '1px solid var(--gold-border-mid)',
-                background: 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+                background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
                 color: 'var(--gold-bright)',
               }}
             >
@@ -595,9 +595,9 @@ function BuilderView({
                 fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase',
                 cursor: chords.length === 0 ? 'not-allowed' : 'pointer',
                 border: `2px solid ${isPlaying ? 'var(--gold-bright)' : 'var(--gold-border-mid)'}`,
-                background: isPlaying ? 'rgba(0,196,180,0.15)' : 'linear-gradient(135deg, rgba(13,148,136,0.14), rgba(13,148,136,0.02))',
+                background: isPlaying ? 'rgba(var(--accent2-rgb),0.15)' : 'linear-gradient(135deg, rgba(var(--accent-rgb),0.14), rgba(var(--accent-rgb),0.02))',
                 color: isPlaying ? 'var(--gold-bright)' : 'var(--cream)',
-                boxShadow: isPlaying ? '0 0 24px rgba(0,196,180,0.2)' : 'none',
+                boxShadow: isPlaying ? '0 0 24px rgba(var(--accent2-rgb),0.2)' : 'none',
                 opacity: chords.length === 0 ? 0.4 : 1,
               }}
             >
@@ -619,7 +619,7 @@ function BuilderView({
                         padding: '7px 13px', minHeight: '34px', fontSize: '0.82rem', fontWeight: 600,
                         cursor: 'pointer',
                         border: `1px solid ${active ? 'var(--gold)' : 'var(--gold-border)'}`,
-                        background: active ? 'rgba(0,196,180,0.15)' : 'transparent',
+                        background: active ? 'rgba(var(--accent2-rgb),0.15)' : 'transparent',
                         color: active ? 'var(--gold-bright)' : 'var(--cream-muted)',
                       }}
                     >
@@ -651,7 +651,7 @@ function BuilderView({
                       padding: '7px 13px', minHeight: '38px',
                       fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer',
                       border: `1px solid ${active ? 'var(--gold)' : 'var(--gold-border)'}`,
-                      background: active ? 'rgba(0,196,180,0.15)' : 'transparent',
+                      background: active ? 'rgba(var(--accent2-rgb),0.15)' : 'transparent',
                       color: active ? 'var(--gold-bright)' : 'var(--cream-muted)',
                     }}
                   >
@@ -667,7 +667,7 @@ function BuilderView({
                   padding: '7px 13px', minHeight: '38px',
                   fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer',
                   border: `1px solid ${drumsOn ? 'var(--gold)' : 'var(--gold-border)'}`,
-                  background: drumsOn ? 'rgba(0,196,180,0.15)' : 'transparent',
+                  background: drumsOn ? 'rgba(var(--accent2-rgb),0.15)' : 'transparent',
                   color: drumsOn ? 'var(--gold-bright)' : 'var(--cream-muted)',
                 }}
               >

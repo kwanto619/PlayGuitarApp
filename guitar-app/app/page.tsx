@@ -270,7 +270,7 @@ function NavCard({ href, label, subtitle, description, Icon }: typeof cards[numb
           transition: 'background 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s',
           transform: hovered ? 'translateY(-8px)' : 'none',
           boxShadow: hovered
-            ? '0 24px 64px rgba(23,58,54,0.08), 0 0 0 1px rgba(0,196,180,0.12), 0 0 48px rgba(0,196,180,0.07)'
+            ? '0 24px 64px rgba(23,58,54,0.08), 0 0 0 1px rgba(var(--accent2-rgb),0.12), 0 0 48px rgba(var(--accent2-rgb),0.07)'
             : '0 2px 12px rgba(23,58,54,0.05)',
           display: 'flex',
           flexDirection: 'column',
@@ -288,7 +288,7 @@ function NavCard({ href, label, subtitle, description, Icon }: typeof cards[numb
           background: hovered
             ? 'linear-gradient(90deg, transparent, var(--gold-bright), transparent)'
             : 'transparent',
-          boxShadow: hovered ? '0 0 12px rgba(0,232,213,0.5)' : 'none',
+          boxShadow: hovered ? '0 0 12px rgba(var(--accent3-rgb),0.5)' : 'none',
           transition: 'background 0.3s, box-shadow 0.3s',
         }} />
 
@@ -296,7 +296,7 @@ function NavCard({ href, label, subtitle, description, Icon }: typeof cards[numb
         <div style={{
           color: hovered ? 'var(--gold-bright)' : 'var(--gold)',
           transition: 'color 0.25s, filter 0.25s',
-          filter: hovered ? 'drop-shadow(0 0 12px rgba(0,232,213,0.35))' : 'none',
+          filter: hovered ? 'drop-shadow(0 0 12px rgba(var(--accent3-rgb),0.35))' : 'none',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -334,7 +334,7 @@ function NavCard({ href, label, subtitle, description, Icon }: typeof cards[numb
             color: hovered ? 'var(--gold-bright)' : 'var(--gold)',
             margin: '0 0 14px',
             transition: 'color 0.25s',
-            textShadow: hovered ? '0 0 30px rgba(0,232,213,0.2)' : 'none',
+            textShadow: hovered ? '0 0 30px rgba(var(--accent3-rgb),0.2)' : 'none',
           }}>
             {label}
           </h2>
@@ -451,7 +451,7 @@ function Discovery() {
                   width: '40px', height: '40px', flex: '0 0 auto', borderRadius: '10px',
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                   fontFamily: 'var(--font-cormorant, Georgia, serif)', fontWeight: 700, fontSize: '0.9rem',
-                  color: '#fff', background: 'linear-gradient(135deg, var(--gold), var(--gold-bright))',
+                  color: 'var(--on-accent)', background: 'linear-gradient(135deg, var(--gold), var(--gold-bright))',
                 }}>
                   {a.name.split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? '').join('')}
                 </span>
@@ -512,7 +512,7 @@ export default function Home() {
         {/* Teal radial glow behind title */}
         <div style={{
           position: 'absolute', inset: 0, pointerEvents: 'none',
-          background: 'radial-gradient(ellipse 50% 65% at 50% 50%, rgba(0,196,180,0.06) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse 50% 65% at 50% 50%, rgba(var(--accent2-rgb),0.06) 0%, transparent 70%)',
         }} />
 
         <div style={{
@@ -531,15 +531,15 @@ export default function Home() {
                 <path d="M50 82 C37 70 19 57 19 43 C19 30 32 16 50 16 C68 16 81 30 81 43 C81 57 63 70 50 82Z"/>
               </clipPath>
             </defs>
-            <ellipse cx="50" cy="50" rx="26" ry="30" fill="rgba(0,196,180,0.06)"/>
+            <ellipse cx="50" cy="50" rx="26" ry="30" fill="rgba(var(--accent2-rgb),0.06)"/>
             <path d="M50 82 C37 70 19 57 19 43 C19 30 32 16 50 16 C68 16 81 30 81 43 C81 57 63 70 50 82Z"
-                  fill="rgba(0,196,180,0.07)" stroke="#0d9488" strokeWidth="2"/>
+                  fill="rgba(var(--accent2-rgb),0.07)" stroke="var(--gold)" strokeWidth="2"/>
             <g clipPath="url(#logo-pick-clip)">
               <path d="M22 49 Q31 33 40 49 Q49 65 58 49 Q67 33 78 49"
-                    stroke="#0d9488" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"
+                    stroke="var(--gold)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"
                     opacity="0.25" filter="url(#logo-glow)"/>
               <path d="M22 49 Q31 33 40 49 Q49 65 58 49 Q67 33 78 49"
-                    stroke="#0d9488" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    stroke="var(--gold)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
             </g>
           </svg>
 

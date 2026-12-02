@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   FiMenu, FiX, FiArrowRight, FiMusic, FiGrid, FiHeart, FiRss, FiHome,
-  FiTarget, FiTool, FiChevronDown, FiClock, FiActivity, FiSearch, FiBook, FiUsers, FiTrendingUp,
+  FiTarget, FiTool, FiChevronDown, FiClock, FiActivity, FiSearch, FiBook, FiUsers, FiTrendingUp, FiSettings,
 } from 'react-icons/fi';
 import { AnimatePresence, motion } from 'framer-motion';
 import UserMenu from './UserMenu';
@@ -34,6 +34,7 @@ const ITEMS: Item[] = [
   },
   { kind: 'leaf', href: '/feed',   label: 'Feed',         Icon: FiRss,    desc: 'People you follow' },
   { kind: 'leaf', href: '/search', label: 'Find Members', Icon: FiSearch, desc: 'Discover players' },
+  { kind: 'leaf', href: '/settings', label: 'Settings',   Icon: FiSettings, desc: 'Profile, theme, password' },
 ];
 
 export default function SongsFlyoutNav() {
@@ -127,7 +128,7 @@ function RailLink({ item, inDrawer }: { item: Leaf; inDrawer?: boolean }) {
         textDecoration: 'none',
         border: '1px solid',
         borderColor: active ? 'var(--gold-border-mid)' : hot ? 'var(--gold-border-mid)' : 'transparent',
-        background: active ? 'rgba(0,232,213,0.1)' : hot ? 'rgba(0,196,180,0.06)' : 'transparent',
+        background: active ? 'rgba(var(--accent3-rgb),0.1)' : hot ? 'rgba(var(--accent2-rgb),0.06)' : 'transparent',
         color: active ? 'var(--gold-bright)' : hot ? 'var(--gold-bright)' : 'var(--cream-soft)',
         fontFamily: 'var(--font-cormorant, Georgia, serif)',
         transition: 'all 0.15s',
@@ -171,7 +172,7 @@ function RailGroup({ group, inDrawer }: { group: Group; inDrawer?: boolean }) {
           padding: inDrawer ? '11px 14px' : '10px 12px',
           border: '1px solid',
           borderColor: hot ? 'var(--gold-border-mid)' : 'transparent',
-          background: hot ? 'rgba(0,196,180,0.06)' : 'transparent',
+          background: hot ? 'rgba(var(--accent2-rgb),0.06)' : 'transparent',
           color: hot ? 'var(--gold-bright)' : 'var(--cream-soft)',
           fontFamily: 'var(--font-cormorant, Georgia, serif)',
           transition: 'all 0.15s',

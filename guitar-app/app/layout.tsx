@@ -5,6 +5,7 @@ import { AuthProvider } from "@/lib/auth";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollToTop from "@/components/ScrollToTop";
 import AppShell from "@/components/AppShell";
+import { THEME_INIT_SCRIPT } from "@/lib/themeScript";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space",
@@ -45,10 +46,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" style={{ background: '#f2f7f6', color: '#17282b', colorScheme: 'light' }}>
+    // data-theme is set by the inline script before paint, so React would see
+    // an attribute it didn't render — suppressHydrationWarning covers that.
+    <html lang="en" data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body
         className={`${spaceGrotesk.variable} ${fontCormorantAlias.variable} ${ibmMono.variable} antialiased`}
-        style={{ background: '#f2f7f6', color: '#17282b' }}
       >
         <AuthProvider>
           <SmoothScroll />

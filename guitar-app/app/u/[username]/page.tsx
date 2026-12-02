@@ -124,7 +124,7 @@ export default function ProfilePage({ params }: { params: Promise<{ username: st
                     fontSize: '0.88rem', fontWeight: 600, letterSpacing: '0.2em',
                     textTransform: 'uppercase', cursor: busy ? 'wait' : 'pointer',
                     border: `1px solid ${following ? 'var(--gold-border)' : 'var(--gold-border-mid)'}`,
-                    background: following ? 'transparent' : 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+                    background: following ? 'transparent' : 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
                     color: following ? 'var(--cream-muted)' : 'var(--gold-bright)',
                     transition: 'all 0.15s',
                   }}
@@ -199,7 +199,7 @@ export default function ProfilePage({ params }: { params: Promise<{ username: st
                               <button key={p} onClick={() => setSongPage(p)} style={{
                                 width: '36px', height: '36px', cursor: 'pointer',
                                 border: `1px solid ${p === safePage ? 'var(--gold)' : 'var(--gold-border)'}`,
-                                background: p === safePage ? 'rgba(0,196,180,0.15)' : 'transparent',
+                                background: p === safePage ? 'rgba(var(--accent2-rgb),0.15)' : 'transparent',
                                 color: p === safePage ? 'var(--gold-bright)' : 'var(--cream-muted)',
                                 fontSize: '0.85rem', fontWeight: p === safePage ? 700 : 400,
                               }}>{p}</button>
@@ -267,7 +267,7 @@ function TabCard({ active, label, count, onClick }: { active: boolean; label: st
       style={{
         padding: '22px 24px', cursor: 'pointer',
         border: `1px solid ${active ? 'var(--gold)' : 'var(--gold-border-mid)'}`,
-        background: active ? 'linear-gradient(135deg, rgba(0,196,180,0.18), rgba(0,196,180,0.06))' : 'var(--bg-card)',
+        background: active ? 'linear-gradient(135deg, rgba(var(--accent2-rgb),0.18), rgba(var(--accent2-rgb),0.06))' : 'var(--bg-card)',
         color: active ? 'var(--gold-bright)' : 'var(--cream-soft)',
         transition: 'all 0.15s',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -341,8 +341,8 @@ function ProfilePlaylistCard({ playlist, isOwn, signedIn }: { playlist: Playlist
             textTransform: 'uppercase', cursor: (busy || already || done) ? 'default' : 'pointer',
             border: `1px solid ${(already || done) ? 'var(--gold-border)' : 'var(--gold-border-mid)'}`,
             background: (already || done)
-              ? 'rgba(0,196,180,0.05)'
-              : 'linear-gradient(135deg, rgba(13,148,136,0.15), rgba(13,148,136,0.03))',
+              ? 'rgba(var(--accent2-rgb),0.05)'
+              : 'linear-gradient(135deg, rgba(var(--accent-rgb),0.15), rgba(var(--accent-rgb),0.03))',
             color: (already || done) ? 'var(--cream-muted)' : 'var(--gold-bright)',
             transition: 'all 0.15s',
           }}

@@ -150,7 +150,7 @@ export default function ResetPage() {
                 fontSize: '1rem', fontWeight: 600, letterSpacing: '0.25em',
                 textTransform: 'uppercase', cursor: saving ? 'wait' : 'pointer',
                 border: '1px solid var(--gold-border-mid)',
-                background: saving ? 'transparent' : 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+                background: saving ? 'transparent' : 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
                 color: saving ? 'var(--cream-muted)' : 'var(--gold-bright)',
                 opacity: saving ? 0.6 : 1, transition: 'all 0.2s',
               }}

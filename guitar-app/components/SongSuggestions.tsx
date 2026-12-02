@@ -107,7 +107,7 @@ export default function SongSuggestions({ song, limit = 8 }: { song: Song; limit
               <Link key={a} href={`/artists/${encodeURIComponent(a)}`} style={{
                 padding: '8px 14px', minHeight: '40px', display: 'inline-flex', alignItems: 'center',
                 border: '1px solid var(--gold-border-mid)',
-                background: 'rgba(13,148,136,0.06)', color: 'var(--cream-soft)',
+                background: 'rgba(var(--accent-rgb),0.06)', color: 'var(--cream-soft)',
                 fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.9rem',
                 textDecoration: 'none', borderRadius: '8px',
               }}>

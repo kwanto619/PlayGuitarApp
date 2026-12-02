@@ -71,7 +71,7 @@ const primaryBtn: React.CSSProperties = {
   fontSize: '0.9rem', fontWeight: 600, letterSpacing: '0.22em',
   textTransform: 'uppercase',
   border: '1px solid var(--gold-border-mid)',
-  background: 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+  background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
   color: 'var(--gold-bright)', textDecoration: 'none',
 };
 

@@ -40,8 +40,8 @@ export default function MiniSongCard({ song, href, rank, meta }: {
           minWidth: '26px', height: '26px', padding: '0 7px',
           display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
           fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em',
-          color: rank <= 3 ? '#fff' : 'var(--gold-bright)',
-          background: rank <= 3 ? 'var(--gold)' : 'rgba(13,148,136,0.1)',
+          color: rank <= 3 ? 'var(--on-accent)' : 'var(--gold-bright)',
+          background: rank <= 3 ? 'var(--gold)' : 'rgba(var(--accent-rgb),0.1)',
           border: '1px solid var(--gold-border-mid)', borderRadius: '6px',
         }}>
           #{rank}

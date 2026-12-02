@@ -27,6 +27,83 @@
   --red-tuning:      #d64545;
   --blue-tuning:     #2f6ea8;
 
+  /* Accent as bare "r, g, b" so tints can be rgba(var(--accent-rgb), 0.1).
+     accent = main, accent2 = brighter, accent3 = glow. */
+  --accent-rgb:      13, 148, 136;
+  --accent2-rgb:     0, 196, 180;
+  --accent3-rgb:     0, 232, 213;
+
+  /* Translucent bars (song toolbar) */
+  --bar-bg:          rgba(255, 255, 255, 0.94);
+
+  /* Text drawn on a solid accent background (badges, active play button) */
+  --on-accent:       #ffffff;
+
+  color-scheme: light;
+}
+
+/* ── Themes ── chosen in Settings; set as <html data-theme="…"> before paint
+   (see the inline script in app/layout.tsx). "light" = :root above. */
+:root[data-theme="dark"] {
+  --bg-deep:         #0e1618;
+  --bg-base:         #121d20;
+  --bg-surface:      #172427;
+  --bg-card:         #192729;
+  --bg-input:        #101a1c;
+
+  --gold:            #2dd4bf;
+  --gold-bright:     #5eead4;
+  --gold-dim:        #6fa9a2;
+  --gold-border:     #243739;
+  --gold-border-mid: #345a5a;
+
+  --cream:           #e4eeed;
+  --cream-soft:      #c2d1d0;
+  --cream-muted:     #8da3a3;
+
+  --phosphor:        #2dd4bf;
+  --red-tuning:      #f87171;
+  --blue-tuning:     #60a5fa;
+
+  --accent-rgb:      45, 212, 191;
+  --accent2-rgb:     45, 212, 191;
+  --accent3-rgb:     94, 234, 212;
+
+  --bar-bg:          rgba(18, 29, 32, 0.94);
+  --on-accent:       #0b1416;
+
+  color-scheme: dark;
+}
+
+/* Sepia — warm paper look, easy on the eyes for long reading sessions */
+:root[data-theme="sepia"] {
+  --bg-deep:         #f4ecdd;
+  --bg-base:         #eee3cf;
+  --bg-surface:      #fbf6ec;
+  --bg-card:         #fdf8ef;
+  --bg-input:        #fffcf5;
+
+  --gold:            #a0612a;
+  --gold-bright:     #85491a;
+  --gold-dim:        #a88a68;
+  --gold-border:     #e6d8bf;
+  --gold-border-mid: #d3bb94;
+
+  --cream:           #3a2a1c;
+  --cream-soft:      #574330;
+  --cream-muted:     #7e6a54;
+
+  --phosphor:        #a0612a;
+  --red-tuning:      #c0392b;
+  --blue-tuning:     #2f6ea8;
+
+  --accent-rgb:      160, 97, 42;
+  --accent2-rgb:     176, 112, 52;
+  --accent3-rgb:     196, 132, 64;
+
+  --bar-bg:          rgba(251, 246, 236, 0.94);
+  --on-accent:       #fffaf1;
+
   color-scheme: light;
 }
 
@@ -99,7 +176,7 @@ body::before {
   pointer-events: none;
   z-index: 9997;
   background:
-    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(13, 148, 136, 0.06) 0%, transparent 65%);
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(var(--accent-rgb), 0.06) 0%, transparent 65%);
 }
 
 /* Subtle dot-grid overlay */
@@ -110,7 +187,7 @@ body::after {
   pointer-events: none;
   z-index: 9998;
   opacity: 0.04;
-  background-image: radial-gradient(circle, #0d9488 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--gold) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -125,8 +202,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes phosphorPulse {
-  0%, 100% { text-shadow: 0 0 20px rgba(13, 148, 136, 0.35), 0 0 60px rgba(13, 148, 136, 0.15); }
-  50%       { text-shadow: 0 0 12px rgba(13, 148, 136, 0.2),  0 0 30px rgba(13, 148, 136, 0.08); }
+  0%, 100% { text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.35), 0 0 60px rgba(var(--accent-rgb), 0.15); }
+  50%       { text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.2),  0 0 30px rgba(var(--accent-rgb), 0.08); }
 }
 
 @keyframes fadeSlideUp {
@@ -135,8 +212,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes tealGlow {
-  0%, 100% { box-shadow: 0 0 24px rgba(13, 148, 136, 0.12); }
-  50%       { box-shadow: 0 0 48px rgba(13, 148, 136, 0.22); }
+  0%, 100% { box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.12); }
+  50%       { box-shadow: 0 0 48px rgba(var(--accent-rgb), 0.22); }
 }
 
 .phosphor-pulse {
@@ -259,7 +336,7 @@ button, input, textarea, select {
 }
 .song-nav-btn:hover {
   border-color: var(--gold);
-  background: rgba(13,148,136,0.06);
+  background: rgba(var(--accent-rgb),0.06);
 }
 .song-nav-prev { justify-self: start; }
 .song-nav-next { justify-self: end; text-align: right; }
@@ -297,15 +374,41 @@ button, input, textarea, select {
 /* Playlist row: stable two-row layout on narrow screens */
 .playlist-row {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  grid-template-areas: "num info chords remove";
+  grid-template-columns: auto auto 1fr auto auto;
+  grid-template-areas: "handle num info chords remove";
   align-items: center;
-  gap: 16px;
-  padding: 14px 18px;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
   background: var(--bg-card);
   border: 1px solid var(--gold-border);
   min-width: 0;
 }
+/* Reorder controls: drag grip with a small ▲/▼ pair beside it */
+.playlist-row-handle {
+  grid-area: handle;
+  display: flex; align-items: center; gap: 2px;
+  min-width: 52px;
+}
+.playlist-move {
+  display: flex; flex-direction: column;
+}
+.playlist-move-btn {
+  width: 24px; height: 19px; padding: 0;
+  border: none; background: transparent;
+  color: var(--gold-dim); font-size: 0.6rem; line-height: 1;
+  cursor: pointer;
+}
+.playlist-move-btn:hover:not(:disabled) { color: var(--gold-bright); }
+.playlist-move-btn:disabled { opacity: 0.2; cursor: default; }
+.playlist-grip {
+  display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 38px;
+  color: var(--gold); font-size: 1.15rem; line-height: 1;
+  cursor: grab;
+  touch-action: none; /* let the finger drag the row instead of the page */
+  user-select: none; -webkit-user-select: none;
+}
+.playlist-grip:active { cursor: grabbing; }
 .playlist-row-num {
   grid-area: num;
   font-family: var(--font-cormorant, Georgia, serif);
@@ -321,10 +424,10 @@ button, input, textarea, select {
 .playlist-row-chords {
   grid-area: chords;
   display: flex;
+  align-items: center;
   gap: 4px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-end;
-  max-width: 160px;
 }
 .playlist-row-remove {
   grid-area: remove;
@@ -342,12 +445,12 @@ button, input, textarea, select {
 }
 @media (max-width: 640px) {
   .playlist-row {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto auto 1fr auto;
     grid-template-areas:
-      "num info remove"
-      "chords chords chords";
+      "handle num info remove"
+      "handle chords chords chords";
     gap: 8px 12px;
-    padding: 12px 14px;
+    padding: 10px 14px 10px 6px;
   }
   .playlist-row-chords {
     max-width: none;
@@ -373,7 +476,7 @@ button, input, textarea, select {
   gap: 10px 28px;
   padding: 10px clamp(12px, 3vw, 32px);
   padding-bottom: calc(10px + env(safe-area-inset-bottom));
-  background: rgba(255,255,255,0.94);
+  background: var(--bar-bg);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--gold-border-mid);
   box-shadow: 0 -8px 32px rgba(23,58,54,0.08);

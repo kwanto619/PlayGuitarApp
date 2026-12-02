@@ -152,7 +152,7 @@ function LetterBtn({ label, active, disabled, onClick }: { label: string; active
         fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.82rem', fontWeight: active ? 700 : 500,
         letterSpacing: '0.06em',
         border: `1px solid ${active ? 'var(--gold)' : 'var(--gold-border)'}`,
-        background: active ? 'rgba(0,196,180,0.15)' : 'var(--bg-surface)',
+        background: active ? 'rgba(var(--accent2-rgb),0.15)' : 'var(--bg-surface)',
         color: active ? 'var(--gold-bright)' : disabled ? 'var(--cream-muted)' : 'var(--cream-soft)',
         opacity: disabled ? 0.35 : 1, transition: 'all 0.15s',
       }}
@@ -183,7 +183,7 @@ function ArtistCard({ a }: { a: ArtistEntry }) {
         width: '48px', height: '48px', flex: '0 0 auto', borderRadius: '10px',
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
         fontFamily: 'var(--font-cormorant, Georgia, serif)', fontWeight: 700, fontSize: '1rem',
-        color: '#fff', background: 'linear-gradient(135deg, var(--gold), var(--gold-bright))',
+        color: 'var(--on-accent)', background: 'linear-gradient(135deg, var(--gold), var(--gold-bright))',
         letterSpacing: '0.04em',
       }}>
         {initials}

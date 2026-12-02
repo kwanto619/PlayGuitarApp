@@ -186,8 +186,8 @@ function RankBadge({ n }: { n: number }) {
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
       fontFamily: 'var(--font-cormorant, Georgia, serif)',
       fontSize: n >= 10 ? '0.9rem' : '1.05rem', fontWeight: 700,
-      color: top ? '#fff' : 'var(--gold-bright)',
-      background: top ? 'var(--gold)' : 'rgba(13,148,136,0.1)',
+      color: top ? 'var(--on-accent)' : 'var(--gold-bright)',
+      background: top ? 'var(--gold)' : 'rgba(var(--accent-rgb),0.1)',
       border: '1px solid var(--gold-border-mid)', borderRadius: '8px',
     }}>
       {n}

@@ -118,7 +118,7 @@ function MeterSVG({ cents, status }: { cents: number; status: string }) {
 
   return (
     <svg viewBox="0 0 320 130" style={{ width: '100%', maxWidth: '340px', display: 'block', margin: '0 auto' }}>
-      <path d={arc(arcStart, arcEnd)} fill="none" stroke="rgba(0,196,180,0.1)" strokeWidth="14" strokeLinecap="round" />
+      <path d={arc(arcStart, arcEnd)} fill="none" stroke="rgba(var(--accent2-rgb),0.1)" strokeWidth="14" strokeLinecap="round" />
       <path d={arc(arcStart, greenS)} fill="none" stroke="rgba(68,136,204,0.18)" strokeWidth="14" />
       <path d={arc(greenE, arcEnd)}   fill="none" stroke="rgba(224,72,72,0.18)" strokeWidth="14" />
       <path d={arc(greenS, greenE)}   fill="none"
@@ -133,7 +133,7 @@ function MeterSVG({ cents, status }: { cents: number; status: string }) {
           <line key={c}
             x1={inner.x.toFixed(2)} y1={inner.y.toFixed(2)}
             x2={outer.x.toFixed(2)} y2={outer.y.toFixed(2)}
-            stroke={c === 0 ? 'rgba(80,232,128,0.5)' : 'rgba(0,196,180,0.28)'}
+            stroke={c === 0 ? 'rgba(80,232,128,0.5)' : 'rgba(var(--accent2-rgb),0.28)'}
             strokeWidth={c === 0 ? 2 : 1.2} />
         );
       })}
@@ -307,7 +307,7 @@ export default function Tuner() {
 
   const noteGlow =
     status === 'tuned' ? '0 0 20px rgba(80,232,128,0.6), 0 0 40px rgba(80,232,128,0.25)' :
-    isListening        ? '0 0 16px rgba(0,196,180,0.22)' :
+    isListening        ? '0 0 16px rgba(var(--accent2-rgb),0.22)' :
     'none';
 
   return (
@@ -367,14 +367,14 @@ export default function Tuner() {
                     ? `1px solid ${stringStatus === 'tuned' ? 'rgba(80,232,128,0.6)' : stringStatus === 'flat' ? 'rgba(68,136,204,0.5)' : 'rgba(224,72,72,0.5)'}`
                     : '1px solid var(--gold-border)',
                 background: isPlaying
-                  ? 'rgba(0,232,213,0.25)'
+                  ? 'rgba(var(--accent3-rgb),0.25)'
                   : isTarget
-                    ? 'rgba(13,148,136,0.12)'
+                    ? 'rgba(var(--accent-rgb),0.12)'
                     : isDetected && stringStatus === 'tuned'
                       ? 'rgba(80,232,128,0.08)'
                       : 'transparent',
                 transition: 'all 0.12s',
-                boxShadow: isPlaying ? '0 0 14px rgba(0,232,213,0.5)' : isDetected && stringStatus === 'tuned' ? '0 0 12px rgba(80,232,128,0.3)' : 'none',
+                boxShadow: isPlaying ? '0 0 14px rgba(var(--accent3-rgb),0.5)' : isDetected && stringStatus === 'tuned' ? '0 0 12px rgba(80,232,128,0.3)' : 'none',
               }}
             >
               <span style={{
@@ -460,7 +460,7 @@ export default function Tuner() {
           border: isListening ? '1px solid rgba(224,72,72,0.55)' : '1px solid var(--gold-border-mid)',
           background: isListening
             ? 'linear-gradient(135deg, rgba(224,72,72,0.12), rgba(224,72,72,0.06))'
-            : 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+            : 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
           color: isListening ? 'var(--red-tuning)' : 'var(--gold-bright)',
           transition: 'all 0.2s',
         }}

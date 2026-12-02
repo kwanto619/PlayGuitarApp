@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { Reorder, useDragControls } from 'framer-motion';
 import { Playlist, Song } from '@/types';
 import {
   loadPlaylists,
@@ -63,7 +64,7 @@ function GoldBtn({
   const variants: Record<string, React.CSSProperties> = {
     primary: {
       borderColor: 'var(--gold-border-mid)',
-      background: 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+      background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
       color: 'var(--gold-bright)',
     },
     ghost: {
@@ -232,8 +233,8 @@ function SongPickerModal({
                 style={{
                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                   padding: '12px 16px',
-                  background: already ? 'rgba(0,196,180,0.06)' : 'var(--bg-card)',
-                  border: `1px solid ${already ? 'rgba(0,196,180,0.25)' : 'var(--gold-border)'}`,
+                  background: already ? 'rgba(var(--accent2-rgb),0.06)' : 'var(--bg-card)',
+                  border: `1px solid ${already ? 'rgba(var(--accent2-rgb),0.25)' : 'var(--gold-border)'}`,
                   gap: '12px',
                 }}
               >
@@ -258,7 +259,7 @@ function SongPickerModal({
                       fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.15em',
                       textTransform: 'uppercase', cursor: 'pointer',
                       border: '1px solid var(--gold-border-mid)',
-                      background: 'linear-gradient(135deg, rgba(13,148,136,0.15), rgba(13,148,136,0.03))',
+                      background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.15), rgba(var(--accent-rgb),0.03))',
                       color: 'var(--gold-bright)', whiteSpace: 'nowrap',
                     }}
                   >
@@ -291,6 +292,8 @@ function PlaylistDetail({
   const [confirmDel, setConfirmDel]   = useState(false);
   const [saving, setSaving]           = useState(false);
   const [search, setSearch]           = useState('');
+  // Last order known to be saved — lets a reorder skip no-op saves and roll back on failure.
+  const savedOrder = useRef<string[]>(playlist.song_ids);
 
   const songMap = new Map(songs.map((s) => [s.id, s]));
   const playlistSongs = songIds.map((id) => songMap.get(id)).filter(Boolean) as Song[];
@@ -304,6 +307,7 @@ function PlaylistDetail({
   const persistIds = useCallback(async (ids: string[]) => {
     setSongIds(ids);
     await updatePlaylistSongs(playlist.id, ids);
+    savedOrder.current = ids;
     onUpdate({ ...playlist, name, song_ids: ids });
   }, [playlist, name, onUpdate]);
 
@@ -314,6 +318,48 @@ function PlaylistDetail({
 
   const handleRemoveSong = async (songId: string) => {
     await persistIds(songIds.filter((id) => id !== songId));
+  };
+
+  // ── Reordering ──
+  // Only the unfiltered list can be reordered (a search hides rows, so a drag
+  // there would be ambiguous). Ids whose song isn't loadable are kept at the end.
+  const canReorder = !search.trim();
+  const withHidden = (visibleIds: string[]) => {
+    const shown = new Set(visibleIds);
+    return [...visibleIds, ...songIds.filter((id) => !shown.has(id))];
+  };
+
+  // While dragging: update the screen only; the drag end saves once.
+  const handleReorder = (visibleIds: string[]) => {
+    if (!canReorder) return;
+    setSongIds(withHidden(visibleIds));
+  };
+
+  const persistOrder = async (ids: string[]) => {
+    if (ids.join() === savedOrder.current.join()) return;
+    const previous = savedOrder.current;
+    savedOrder.current = ids;
+    try {
+      await persistIds(ids);
+    } catch {
+      savedOrder.current = previous;
+      setSongIds(previous);
+      alert('Could not save the new order. Please try again.');
+    }
+  };
+
+  // Drag end fires before React re-renders, so read the latest order via ref.
+  const latestIds = useRef(songIds);
+  latestIds.current = songIds;
+  const saveOrder = () => { persistOrder(latestIds.current); };
+
+  const handleMove = (songId: string, dir: -1 | 1) => {
+    const ids = playlistSongs.map((s) => s.id);
+    const i = ids.indexOf(songId);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    persistOrder(withHidden(ids));
   };
 
   const handleSaveName = async () => {
@@ -333,7 +379,7 @@ function PlaylistDetail({
   return (
     <div>
       {/* Back + delete row */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px', flexWrap: 'wrap', gap: '12px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
         <button
           onClick={onBack}
           style={{
@@ -358,7 +404,7 @@ function PlaylistDetail({
       </div>
 
       {/* Playlist name */}
-      <div style={{ marginBottom: '36px' }}>
+      <div style={{ marginBottom: '16px' }}>
         {nameEditing ? (
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
             <GoldInput
@@ -376,7 +422,7 @@ function PlaylistDetail({
             <h2
               style={{
                 fontFamily: 'var(--font-cormorant, Georgia, serif)',
-                fontSize: 'clamp(1.8rem, 4vw, 2.6rem)',
+                fontSize: 'clamp(1.5rem, 3.2vw, 2.1rem)',
                 fontWeight: 600, color: 'var(--gold)', margin: 0, letterSpacing: '0.04em',
               }}
             >
@@ -400,10 +446,10 @@ function PlaylistDetail({
         </div>
       </div>
 
-      <div style={{ height: 1, background: 'linear-gradient(90deg, transparent, var(--gold-border-mid), transparent)', marginBottom: '28px' }} />
+      <div style={{ height: 1, background: 'linear-gradient(90deg, transparent, var(--gold-border-mid), transparent)', marginBottom: '16px' }} />
 
       {/* Add songs button + search */}
-      <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap' }}>
         <GoldBtn onClick={() => setShowPicker(true)}>
           + Add Songs
         </GoldBtn>
@@ -457,46 +503,39 @@ function PlaylistDetail({
           No songs match &ldquo;{search}&rdquo;
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {visibleSongs.map((song, idx) => (
-            <div
-              key={song.id}
-              className="playlist-row"
-            >
-              <span className="playlist-row-num">
-                {idx + 1}
-              </span>
-              <div className="playlist-row-info">
-                <Link href={`/songs/${song.id}?from=playlist&playlistId=${playlist.id}&playlistName=${encodeURIComponent(playlist.name)}`} style={{ textDecoration: 'none' }}>
-                  <div style={{ fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '1.1rem', color: 'var(--cream)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {song.title}
-                  </div>
-                  <div style={{ fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.88rem', color: 'var(--cream-muted)', fontStyle: 'italic', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {song.artist}
-                  </div>
-                </Link>
-              </div>
-              {song.chords.length > 0 && (
-                <div className="playlist-row-chords">
-                  {song.chords.slice(0, 4).map((c) => (
-                    <span key={c} style={{ padding: '2px 7px', fontSize: '0.7rem', fontFamily: 'var(--font-cormorant, Georgia, serif)', letterSpacing: '0.08em', color: 'var(--gold-dim)', border: '1px solid var(--gold-border)', background: 'rgba(0,196,180,0.04)', whiteSpace: 'nowrap' }}>
-                      {c}
-                    </span>
-                  ))}
-                  {song.chords.length > 4 && (
-                    <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-cormorant, Georgia, serif)', color: 'var(--cream-muted)' }}>+{song.chords.length - 4}</span>
-                  )}
-                </div>
-              )}
-              <button
-                onClick={() => handleRemoveSong(song.id)}
-                className="playlist-row-remove"
-              >
-                Remove
-              </button>
+        <>
+          {canReorder && playlistSongs.length > 1 && (
+            <div style={{ fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--cream-muted)', marginBottom: '10px' }}>
+              Drag <span aria-hidden="true">⠿</span> or use ▲ ▼ to change the order — it saves automatically.
             </div>
-          ))}
-        </div>
+          )}
+          {!canReorder && (
+            <div style={{ fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.85rem', fontStyle: 'italic', color: 'var(--cream-muted)', marginBottom: '10px' }}>
+              Clear the search to reorder songs.
+            </div>
+          )}
+          <Reorder.Group
+            as="div"
+            axis="y"
+            values={visibleSongs.map((s) => s.id)}
+            onReorder={handleReorder}
+            style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}
+          >
+            {visibleSongs.map((song, idx) => (
+              <PlaylistSongRow
+                key={song.id}
+                song={song}
+                index={idx}
+                total={visibleSongs.length}
+                href={`/songs/${song.id}?from=playlist&playlistId=${playlist.id}&playlistName=${encodeURIComponent(playlist.name)}`}
+                canReorder={canReorder}
+                onMove={(dir) => handleMove(song.id, dir)}
+                onDragEnd={saveOrder}
+                onRemove={() => handleRemoveSong(song.id)}
+              />
+            ))}
+          </Reorder.Group>
+        </>
       )}
 
       {showPicker && (
@@ -508,6 +547,86 @@ function PlaylistDetail({
         />
       )}
     </div>
+  );
+}
+
+// ── Playlist song row (draggable by its grip) ────────────────────────────────
+function PlaylistSongRow({
+  song, index, total, href, canReorder, onMove, onDragEnd, onRemove,
+}: {
+  song: Song; index: number; total: number; href: string; canReorder: boolean;
+  onMove: (dir: -1 | 1) => void; onDragEnd: () => void; onRemove: () => void;
+}) {
+  // Drag only starts from the grip, so tapping/scrolling the row still works.
+  const controls = useDragControls();
+  return (
+    <Reorder.Item
+      as="div"
+      value={song.id}
+      dragListener={false}
+      dragControls={controls}
+      onDragEnd={onDragEnd}
+      className="playlist-row"
+      style={{ position: 'relative' }}
+      whileDrag={{ scale: 1.02, boxShadow: '0 12px 32px rgba(23,58,54,0.18)', zIndex: 5 }}
+    >
+      {canReorder ? (
+        <div className="playlist-row-handle">
+          <span
+            className="playlist-grip"
+            onPointerDown={(e) => { e.preventDefault(); controls.start(e); }}
+            aria-hidden="true"
+            title="Drag to reorder"
+          >⠿</span>
+          <span className="playlist-move">
+            <button
+              type="button"
+              className="playlist-move-btn"
+              onClick={() => onMove(-1)}
+              disabled={index === 0}
+              aria-label={`Move ${song.title} up`}
+              title="Move up"
+            >▲</button>
+            <button
+              type="button"
+              className="playlist-move-btn"
+              onClick={() => onMove(1)}
+              disabled={index === total - 1}
+              aria-label={`Move ${song.title} down`}
+              title="Move down"
+            >▼</button>
+          </span>
+        </div>
+      ) : <div className="playlist-row-handle" />}
+      <span className="playlist-row-num">
+        {index + 1}
+      </span>
+      <div className="playlist-row-info">
+        <Link href={href} style={{ textDecoration: 'none' }}>
+          <div style={{ fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '1.1rem', color: 'var(--cream)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {song.title}
+          </div>
+          <div style={{ fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.88rem', color: 'var(--cream-muted)', fontStyle: 'italic', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {song.artist}
+          </div>
+        </Link>
+      </div>
+      {song.chords.length > 0 && (
+        <div className="playlist-row-chords">
+          {song.chords.slice(0, 3).map((c) => (
+            <span key={c} style={{ padding: '2px 7px', fontSize: '0.7rem', fontFamily: 'var(--font-cormorant, Georgia, serif)', letterSpacing: '0.08em', color: 'var(--gold-dim)', border: '1px solid var(--gold-border)', background: 'rgba(var(--accent2-rgb),0.04)', whiteSpace: 'nowrap' }}>
+              {c}
+            </span>
+          ))}
+          {song.chords.length > 3 && (
+            <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-cormorant, Georgia, serif)', color: 'var(--cream-muted)', whiteSpace: 'nowrap' }}>+{song.chords.length - 3}</span>
+          )}
+        </div>
+      )}
+      <button onClick={onRemove} className="playlist-row-remove">
+        Remove
+      </button>
+    </Reorder.Item>
   );
 }
 
@@ -527,7 +646,7 @@ function PlaylistCard({ playlist, songCount, onClick }: { playlist: Playlist; so
         transition: 'border-color 0.2s, transform 0.2s, box-shadow 0.2s',
         transform: hovered ? 'translateY(-4px)' : 'none',
         boxShadow: hovered
-          ? '0 12px 40px rgba(23,58,54,0.06), 0 0 0 1px rgba(0,196,180,0.08)'
+          ? '0 12px 40px rgba(23,58,54,0.06), 0 0 0 1px rgba(var(--accent2-rgb),0.08)'
           : '0 4px 16px rgba(23,58,54,0.04)',
         display: 'flex',
         flexDirection: 'column',
@@ -551,7 +670,7 @@ function PlaylistCard({ playlist, songCount, onClick }: { playlist: Playlist; so
         fontSize: '1.5rem', fontWeight: 600,
         color: hovered ? 'var(--gold-bright)' : 'var(--gold)',
         margin: 0, letterSpacing: '0.04em',
-        textShadow: hovered ? '0 0 20px rgba(0,196,180,0.2)' : 'none',
+        textShadow: hovered ? '0 0 20px rgba(var(--accent2-rgb),0.2)' : 'none',
         transition: 'color 0.2s, text-shadow 0.2s',
       }}>
         {playlist.name}
@@ -571,7 +690,7 @@ function PlaylistCard({ playlist, songCount, onClick }: { playlist: Playlist; so
           fontSize: '0.62rem', letterSpacing: '0.18em', textTransform: 'uppercase',
           fontFamily: 'var(--font-cormorant, Georgia, serif)',
           border: '1px solid var(--gold-border-mid)',
-          background: 'rgba(0,196,180,0.06)',
+          background: 'rgba(var(--accent2-rgb),0.06)',
           color: 'var(--gold)',
         }}>
           From @{playlist.clonedFromUsername}

@@ -90,7 +90,7 @@ function LangToggle({ value, onChange }: { value: 'greek' | 'english'; onChange:
             fontSize: '0.9rem', letterSpacing: '0.15em', textTransform: 'uppercase',
             cursor: 'pointer', border: 'none',
             borderRight: i === 0 ? '1px solid var(--gold-border)' : 'none',
-            background: value === lang ? 'linear-gradient(135deg, rgba(0,196,180,0.2), rgba(0,196,180,0.08))' : 'transparent',
+            background: value === lang ? 'linear-gradient(135deg, rgba(var(--accent2-rgb),0.2), rgba(var(--accent2-rgb),0.08))' : 'transparent',
             color: value === lang ? 'var(--gold-bright)' : 'var(--cream-muted)',
             transition: 'all 0.15s',
           }}
@@ -106,7 +106,7 @@ const scrollNudge: React.CSSProperties = {
   minWidth: '48px', height: '48px', padding: '0 12px',
   cursor: 'pointer',
   border: '1.5px solid var(--gold)',
-  background: 'rgba(0,196,180,0.14)', color: 'var(--gold-bright)',
+  background: 'rgba(var(--accent2-rgb),0.14)', color: 'var(--gold-bright)',
   fontSize: '1.5rem', fontWeight: 700,
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
   transition: 'all 0.15s',
@@ -457,7 +457,7 @@ function SongView({ id }: { id: string }) {
                 fontSize: 'clamp(2.2rem, 4vw, 3.5rem)',
                 fontWeight: 600, letterSpacing: '0.03em',
                 color: 'var(--gold-bright)', margin: '0 0 10px',
-                textShadow: '0 0 60px rgba(0,232,213,0.15)',
+                textShadow: '0 0 60px rgba(var(--accent3-rgb),0.15)',
                 lineHeight: 1.1,
               }}>
                 {song.title}
@@ -545,7 +545,7 @@ function SongView({ id }: { id: string }) {
                       style={{
                         ...videoBtnStyle,
                         padding: '10px 20px',
-                        background: 'rgba(0,196,180,0.1)',
+                        background: 'rgba(var(--accent2-rgb),0.1)',
                         opacity: searchingVideo ? 0.5 : 1,
                       }}
                     >
@@ -576,7 +576,7 @@ function SongView({ id }: { id: string }) {
                         if (vid) saveVideoId(vid);
                         else alert('Invalid YouTube URL');
                       }}
-                      style={{ ...videoBtnStyle, padding: '8px 14px', background: 'rgba(0,196,180,0.1)' }}
+                      style={{ ...videoBtnStyle, padding: '8px 14px', background: 'rgba(var(--accent2-rgb),0.1)' }}
                     >
                       Save
                     </button>
@@ -621,7 +621,7 @@ function SongView({ id }: { id: string }) {
                           alignItems: 'center',
                           padding: '8px 16px',
                           border: '1px solid var(--gold-border-mid)',
-                          background: 'rgba(0,196,180,0.1)',
+                          background: 'rgba(var(--accent2-rgb),0.1)',
                           fontFamily: 'var(--font-cormorant, Georgia, serif)',
                           fontSize: '1.1rem', fontWeight: 600,
                           color: 'var(--gold-bright)', letterSpacing: '0.06em',
@@ -672,7 +672,7 @@ function SongView({ id }: { id: string }) {
                         fontFamily: 'var(--font-cormorant, Georgia, serif)',
                         cursor: 'pointer',
                         border: '1px solid var(--gold-border-mid)',
-                        background: 'linear-gradient(135deg, rgba(13,148,136,0.135), rgba(13,148,136,0.015))',
+                        background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.135), rgba(var(--accent-rgb),0.015))',
                         color: 'var(--gold-bright)',
                         transition: 'all 0.15s',
                       }}
@@ -712,7 +712,7 @@ function SongView({ id }: { id: string }) {
                             color: 'var(--gold-bright)',
                             fontWeight: 600,
                             cursor: 'default',
-                            borderBottom: '1px dashed rgba(0,196,180,0.45)',
+                            borderBottom: '1px dashed rgba(var(--accent2-rgb),0.45)',
                             paddingBottom: '1px',
                             width: `${slotLen}ch`,
                           }}>
@@ -782,8 +782,8 @@ function SongView({ id }: { id: string }) {
                 style={{
                   width: '48px', height: '48px', borderRadius: '50%', cursor: 'pointer', flex: '0 0 auto',
                   border: `1.5px solid ${fsScroll.playing ? 'var(--gold-bright)' : 'var(--gold)'}`,
-                  background: fsScroll.playing ? 'var(--gold)' : 'rgba(13,148,136,0.1)',
-                  color: fsScroll.playing ? '#fff' : 'var(--gold-bright)',
+                  background: fsScroll.playing ? 'var(--gold)' : 'rgba(var(--accent-rgb),0.1)',
+                  color: fsScroll.playing ? 'var(--on-accent)' : 'var(--gold-bright)',
                   fontSize: '1.05rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                   transition: 'all 0.15s',
                 }}
@@ -860,7 +860,7 @@ function SongView({ id }: { id: string }) {
                       color: 'var(--gold-bright)',
                       fontWeight: 600,
                       cursor: 'default',
-                      borderBottom: '1px dashed rgba(0,196,180,0.45)',
+                      borderBottom: '1px dashed rgba(var(--accent2-rgb),0.45)',
                       paddingBottom: '1px',
                       width: `${slotLen}ch`,
                     }}>
@@ -938,8 +938,8 @@ function ActionBtn({ onClick, children, gold, danger, prominent, title }: {
                : gold || prominent ? '1px solid var(--gold-border-mid)'
                :         '1px solid var(--gold-border)',
         background: danger ? 'rgba(224,72,72,0.08)'
-                  : prominent ? 'linear-gradient(135deg, rgba(13,148,136,0.15), rgba(13,148,136,0.03))'
-                  : gold   ? 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))'
+                  : prominent ? 'linear-gradient(135deg, rgba(var(--accent-rgb),0.15), rgba(var(--accent-rgb),0.03))'
+                  : gold   ? 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))'
                   :          'transparent',
         color: danger ? 'var(--red-tuning)' : (gold || prominent) ? 'var(--gold-bright)' : 'var(--cream-muted)',
         transition: 'all 0.15s',

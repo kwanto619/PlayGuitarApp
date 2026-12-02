@@ -83,7 +83,7 @@ export default function ChordsLibrary() {
             }}
             onFocus={(e) => {
               e.target.style.borderColor = 'var(--gold)';
-              e.target.style.boxShadow = '0 0 0 2px rgba(0,196,180,0.12)';
+              e.target.style.boxShadow = '0 0 0 2px rgba(var(--accent2-rgb),0.12)';
             }}
             onBlur={(e) => {
               e.target.style.borderColor = 'var(--gold-border-mid)';
@@ -119,10 +119,10 @@ export default function ChordsLibrary() {
                 border: `1px solid ${isActive ? 'var(--gold-bright)' : 'var(--gold-border-mid)'}`,
                 transition: 'all 0.15s',
                 background: isActive
-                  ? 'linear-gradient(135deg, rgba(0,232,213,0.22), rgba(0,196,180,0.1))'
-                  : 'rgba(0,196,180,0.06)',
+                  ? 'linear-gradient(135deg, rgba(var(--accent3-rgb),0.22), rgba(var(--accent2-rgb),0.1))'
+                  : 'rgba(var(--accent2-rgb),0.06)',
                 color: isActive ? 'var(--gold-bright)' : 'var(--cream)',
-                boxShadow: isActive ? '0 0 16px rgba(0,232,213,0.25)' : 'none',
+                boxShadow: isActive ? '0 0 16px rgba(var(--accent3-rgb),0.25)' : 'none',
                 minHeight: '44px',
               }}
             >
@@ -184,7 +184,7 @@ function ChordCard({ chord, onPlay }: { chord: Chord; onPlay: (v: Voicing) => vo
         transition: 'border-color 0.2s, transform 0.2s, box-shadow 0.2s',
         transform: hovered ? 'translateY(-3px)' : 'none',
         boxShadow: hovered
-          ? '0 8px 32px rgba(23,58,54,0.06), 0 0 0 1px rgba(0,196,180,0.08)'
+          ? '0 8px 32px rgba(23,58,54,0.06), 0 0 0 1px rgba(var(--accent2-rgb),0.08)'
           : '0 4px 16px rgba(23,58,54,0.04)',
         cursor: 'default',
       }}
@@ -197,7 +197,7 @@ function ChordCard({ chord, onPlay }: { chord: Chord; onPlay: (v: Voicing) => vo
         color: 'var(--gold)',
         margin: 0,
         letterSpacing: '0.04em',
-        textShadow: hovered ? '0 0 20px rgba(0,196,180,0.25)' : 'none',
+        textShadow: hovered ? '0 0 20px rgba(var(--accent2-rgb),0.25)' : 'none',
         transition: 'text-shadow 0.2s',
       }}>
         {chord.name}
@@ -232,8 +232,8 @@ function ChordCard({ chord, onPlay }: { chord: Chord; onPlay: (v: Voicing) => vo
                   cursor: 'pointer',
                   border: `1px solid ${isActive ? 'var(--gold-bright)' : 'var(--gold-border-mid)'}`,
                   background: isActive
-                    ? 'linear-gradient(135deg, rgba(0,232,213,0.22), rgba(0,196,180,0.08))'
-                    : 'rgba(0,196,180,0.04)',
+                    ? 'linear-gradient(135deg, rgba(var(--accent3-rgb),0.22), rgba(var(--accent2-rgb),0.08))'
+                    : 'rgba(var(--accent2-rgb),0.04)',
                   color: isActive ? 'var(--gold-bright)' : 'var(--cream-soft)',
                   transition: 'all 0.12s',
                 }}
@@ -258,17 +258,17 @@ function ChordCard({ chord, onPlay }: { chord: Chord; onPlay: (v: Voicing) => vo
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
           border: '1px solid var(--gold-border-mid)',
-          background: 'linear-gradient(135deg, rgba(13,148,136,0.15), rgba(13,148,136,0.03))',
+          background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.15), rgba(var(--accent-rgb),0.03))',
           color: 'var(--gold-bright)',
           cursor: 'pointer',
           transition: 'all 0.15s',
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.background = 'linear-gradient(135deg, rgba(0,196,180,0.25), rgba(0,196,180,0.1))';
+          e.currentTarget.style.background = 'linear-gradient(135deg, rgba(var(--accent2-rgb),0.25), rgba(var(--accent2-rgb),0.1))';
           e.currentTarget.style.borderColor = 'var(--gold)';
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.background = 'linear-gradient(135deg, rgba(13,148,136,0.15), rgba(13,148,136,0.03))';
+          e.currentTarget.style.background = 'linear-gradient(135deg, rgba(var(--accent-rgb),0.15), rgba(var(--accent-rgb),0.03))';
           e.currentTarget.style.borderColor = 'var(--gold-border-mid)';
         }}
       >

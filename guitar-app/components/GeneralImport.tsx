@@ -506,7 +506,7 @@ function LangToggle({ value, onChange }: { value: 'greek' | 'english'; onChange:
           fontSize: '0.9rem', letterSpacing: '0.15em', textTransform: 'uppercase',
           cursor: 'pointer', border: 'none',
           borderRight: i === 0 ? '1px solid var(--gold-border)' : 'none',
-          background: value === lang ? 'linear-gradient(135deg, rgba(0,196,180,0.2), rgba(0,196,180,0.08))' : 'transparent',
+          background: value === lang ? 'linear-gradient(135deg, rgba(var(--accent2-rgb),0.2), rgba(var(--accent2-rgb),0.08))' : 'transparent',
           color: value === lang ? 'var(--gold-bright)' : 'var(--cream-muted)',
           transition: 'all 0.15s',
         }}>
@@ -680,7 +680,7 @@ export default function GeneralImport({ onImported, inline = false }: { onImport
         fontSize: inline ? '0.78rem' : '0.95rem', fontWeight: 600,
         letterSpacing: inline ? '0.16em' : '0.22em', textTransform: 'uppercase',
         cursor: 'pointer', border: '1px solid var(--gold-border-mid)',
-        background: 'linear-gradient(135deg, rgba(0,196,180,0.18), rgba(0,196,180,0.06))',
+        background: 'linear-gradient(135deg, rgba(var(--accent2-rgb),0.18), rgba(var(--accent2-rgb),0.06))',
         color: 'var(--gold-bright)', transition: 'all 0.2s',
         display: 'flex', alignItems: 'center', gap: inline ? '6px' : '10px',
         whiteSpace: 'nowrap',
@@ -769,7 +769,7 @@ export default function GeneralImport({ onImported, inline = false }: { onImport
                   Paste a song URL from <strong style={{ color: 'var(--cream-soft)', fontStyle: 'normal' }}>tabsy.gr</strong>, <strong style={{ color: 'var(--cream-soft)', fontStyle: 'normal' }}>kithara.to</strong>, <strong style={{ color: 'var(--cream-soft)', fontStyle: 'normal' }}>tabs4acoustic.com</strong>, or <strong style={{ color: 'var(--cream-soft)', fontStyle: 'normal' }}>ultimate-guitar.com</strong>. Title, artist, chords, and lyrics will be extracted automatically.
                 </p>
 
-                <div style={{ padding: '12px 16px', border: '1px solid rgba(0,196,180,0.25)', background: 'rgba(0,196,180,0.05)', fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.88rem', color: 'var(--cream-muted)', lineHeight: 1.65 }}>
+                <div style={{ padding: '12px 16px', border: '1px solid rgba(var(--accent2-rgb),0.25)', background: 'rgba(var(--accent2-rgb),0.05)', fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.88rem', color: 'var(--cream-muted)', lineHeight: 1.65 }}>
                   <strong style={{ color: 'var(--gold-dim)', fontStyle: 'normal' }}>Ultimate Guitar note:</strong> UG is Cloudflare-protected, so you&apos;ll need to paste the page source manually.<br />
                   Paste the URL → click Fetch → follow the instructions in the next step.
                 </div>
@@ -794,7 +794,7 @@ export default function GeneralImport({ onImported, inline = false }: { onImport
                     fontSize: '1rem', fontWeight: 600, letterSpacing: '0.25em',
                     textTransform: 'uppercase', cursor: loading ? 'wait' : 'pointer',
                     border: '1px solid var(--gold-border-mid)',
-                    background: loading ? 'transparent' : 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+                    background: loading ? 'transparent' : 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
                     color: loading ? 'var(--cream-muted)' : 'var(--gold-bright)',
                     transition: 'all 0.2s', opacity: loading ? 0.6 : 1,
                   }}
@@ -814,7 +814,7 @@ export default function GeneralImport({ onImported, inline = false }: { onImport
             {/* ── Step 2b: Paste HTML (site blocked) ── */}
             {step === 'paste-html' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                <div style={{ padding: '14px 16px', border: '1px solid rgba(0,196,180,0.35)', background: 'rgba(0,196,180,0.07)', fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.95rem', lineHeight: 1.7, color: 'var(--cream-soft)' }}>
+                <div style={{ padding: '14px 16px', border: '1px solid rgba(var(--accent2-rgb),0.35)', background: 'rgba(var(--accent2-rgb),0.07)', fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.95rem', lineHeight: 1.7, color: 'var(--cream-soft)' }}>
                   <strong style={{ color: 'var(--gold)' }}>{siteName} blocks automatic fetching — grab the page with one tap instead.</strong><br /><br />
                   <strong style={{ color: 'var(--gold-dim)' }}>One-time setup:</strong> create a new bookmark in your browser, name it &ldquo;→ Songcord&rdquo;, and paste the copied code as its URL/address.
                   <button
@@ -824,7 +824,7 @@ export default function GeneralImport({ onImported, inline = false }: { onImport
                         setTimeout(() => setBmCopied(false), 2500);
                       });
                     }}
-                    style={{ display: 'block', margin: '10px 0', padding: '8px 16px', background: bmCopied ? 'rgba(0,196,180,0.2)' : 'transparent', border: '1px solid var(--gold-border-mid)', color: 'var(--gold-bright)', cursor: 'pointer', fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.85rem', letterSpacing: '0.15em', textTransform: 'uppercase' }}
+                    style={{ display: 'block', margin: '10px 0', padding: '8px 16px', background: bmCopied ? 'rgba(var(--accent2-rgb),0.2)' : 'transparent', border: '1px solid var(--gold-border-mid)', color: 'var(--gold-bright)', cursor: 'pointer', fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.85rem', letterSpacing: '0.15em', textTransform: 'uppercase' }}
                   >
                     {bmCopied ? '✓ Copied' : 'Copy bookmarklet code'}
                   </button>
@@ -876,7 +876,7 @@ export default function GeneralImport({ onImported, inline = false }: { onImport
                         setError((e as Error).message || 'Failed to parse the pasted HTML.');
                       }
                     }}
-                    style={{ flex: 1, padding: '13px 0', fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '1rem', fontWeight: 600, letterSpacing: '0.25em', textTransform: 'uppercase', cursor: 'pointer', border: '1px solid var(--gold-border-mid)', background: 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))', color: 'var(--gold-bright)', transition: 'all 0.2s' }}
+                    style={{ flex: 1, padding: '13px 0', fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '1rem', fontWeight: 600, letterSpacing: '0.25em', textTransform: 'uppercase', cursor: 'pointer', border: '1px solid var(--gold-border-mid)', background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))', color: 'var(--gold-bright)', transition: 'all 0.2s' }}
                   >
                     Parse →
                   </button>
@@ -916,7 +916,7 @@ export default function GeneralImport({ onImported, inline = false }: { onImport
 
                 <Field label="Lyrics">
                   {lyricsBlocked && site === 'kithara' && (
-                    <div style={{ marginBottom: '8px', padding: '10px 14px', background: 'rgba(0,196,180,0.06)', border: '1px solid rgba(0,196,180,0.25)', fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.88rem', color: 'var(--cream-soft)', lineHeight: 1.6 }}>
+                    <div style={{ marginBottom: '8px', padding: '10px 14px', background: 'rgba(var(--accent2-rgb),0.06)', border: '1px solid rgba(var(--accent2-rgb),0.25)', fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.88rem', color: 'var(--cream-soft)', lineHeight: 1.6 }}>
                       kithara.to encrypts lyrics client-side — they can&apos;t be auto-extracted.<br />
                       Go to the song page → select all (<strong>Ctrl+A</strong>) → copy (<strong>Ctrl+C</strong>) → paste below.
                     </div>
@@ -944,7 +944,7 @@ export default function GeneralImport({ onImported, inline = false }: { onImport
                       fontSize: '1rem', fontWeight: 600, letterSpacing: '0.25em',
                       textTransform: 'uppercase', cursor: saving ? 'wait' : 'pointer',
                       border: '1px solid var(--gold-border-mid)',
-                      background: saving ? 'transparent' : 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+                      background: saving ? 'transparent' : 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
                       color: saving ? 'var(--cream-muted)' : 'var(--gold-bright)',
                       transition: 'all 0.2s', opacity: saving ? 0.6 : 1,
                     }}

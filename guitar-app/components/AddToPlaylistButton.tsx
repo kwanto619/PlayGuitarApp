@@ -177,8 +177,8 @@ export default function AddToPlaylistButton({ songId }: { songId: string }) {
                     style={{
                       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                       padding: '12px 16px',
-                      background: has ? 'rgba(0,196,180,0.06)' : 'var(--bg-card)',
-                      border: `1px solid ${has ? 'rgba(0,196,180,0.25)' : 'var(--gold-border)'}`,
+                      background: has ? 'rgba(var(--accent2-rgb),0.06)' : 'var(--bg-card)',
+                      border: `1px solid ${has ? 'rgba(var(--accent2-rgb),0.25)' : 'var(--gold-border)'}`,
                       gap: '12px',
                     }}
                   >
@@ -200,8 +200,8 @@ export default function AddToPlaylistButton({ songId }: { songId: string }) {
                         textTransform: 'uppercase',
                         cursor: busy ? 'wait' : 'pointer',
                         opacity: busy ? 0.6 : 1,
-                        border: `1px solid ${has ? 'rgba(0,196,180,0.4)' : 'var(--gold-border-mid)'}`,
-                        background: has ? 'rgba(0,196,180,0.15)' : 'linear-gradient(135deg, rgba(13,148,136,0.15), rgba(13,148,136,0.03))',
+                        border: `1px solid ${has ? 'rgba(var(--accent2-rgb),0.4)' : 'var(--gold-border-mid)'}`,
+                        background: has ? 'rgba(var(--accent2-rgb),0.15)' : 'linear-gradient(135deg, rgba(var(--accent-rgb),0.15), rgba(var(--accent-rgb),0.03))',
                         color: 'var(--gold-bright)', whiteSpace: 'nowrap',
                       }}
                     >
@@ -240,7 +240,7 @@ export default function AddToPlaylistButton({ songId }: { songId: string }) {
                       textTransform: 'uppercase', cursor: creatingBusy ? 'wait' : 'pointer',
                       opacity: creatingBusy ? 0.6 : 1,
                       border: '1px solid var(--gold-border-mid)',
-                      background: 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+                      background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
                       color: 'var(--gold-bright)',
                     }}
                   >

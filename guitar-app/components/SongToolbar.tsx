@@ -63,8 +63,8 @@ export default function SongToolbar({
             style={{
               width: '46px', height: '46px', borderRadius: '50%', cursor: 'pointer', flex: '0 0 auto',
               border: `1.5px solid ${playing ? 'var(--gold-bright)' : 'var(--gold)'}`,
-              background: playing ? 'var(--gold)' : 'rgba(13,148,136,0.1)',
-              color: playing ? '#fff' : 'var(--gold-bright)',
+              background: playing ? 'var(--gold)' : 'rgba(var(--accent-rgb),0.1)',
+              color: playing ? 'var(--on-accent)' : 'var(--gold-bright)',
               fontSize: '1.05rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               transition: 'all 0.15s',
             }}
@@ -93,7 +93,7 @@ export default function SongToolbar({
 const nudge: React.CSSProperties = {
   minWidth: '40px', height: '40px', padding: '0 10px', cursor: 'pointer', flex: '0 0 auto',
   border: '1px solid var(--gold-border-mid)',
-  background: 'rgba(13,148,136,0.08)', color: 'var(--gold-bright)',
+  background: 'rgba(var(--accent-rgb),0.08)', color: 'var(--gold-bright)',
   fontSize: '1.05rem', fontWeight: 700,
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
   transition: 'all 0.15s',

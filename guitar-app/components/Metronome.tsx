@@ -152,7 +152,7 @@ export default function Metronome({ initialBpm = 120, onBpmChange }: MetronomePr
                   fontSize: '1rem', fontWeight: 700, letterSpacing: '0.05em',
                   cursor: 'pointer',
                   border: `1px solid ${active ? 'var(--gold-bright)' : 'var(--gold-border)'}`,
-                  background: active ? 'rgba(0,232,213,0.15)' : 'transparent',
+                  background: active ? 'rgba(var(--accent3-rgb),0.15)' : 'transparent',
                   color: active ? 'var(--gold-bright)' : 'var(--cream-muted)',
                   transition: 'all 0.12s',
                 }}
@@ -187,10 +187,10 @@ export default function Metronome({ initialBpm = 120, onBpmChange }: MetronomePr
                   borderRadius: '50%', padding: 0, cursor: 'pointer',
                   background: active
                     ? (accent ? 'var(--gold-bright)' : 'var(--gold)')
-                    : (accent ? 'rgba(0,232,213,0.22)' : 'var(--bg-card)'),
+                    : (accent ? 'rgba(var(--accent3-rgb),0.22)' : 'var(--bg-card)'),
                   border: `2px solid ${active ? (accent ? 'var(--gold-bright)' : 'var(--gold)') : (accent ? 'var(--gold-bright)' : 'var(--gold-border-mid)')}`,
                   boxShadow: active
-                    ? `0 0 ${accent ? 20 : 12}px ${accent ? 'rgba(0,232,213,0.7)' : 'rgba(0,196,180,0.5)'}`
+                    ? `0 0 ${accent ? 20 : 12}px ${accent ? 'rgba(var(--accent3-rgb),0.7)' : 'rgba(var(--accent2-rgb),0.5)'}`
                     : 'none',
                   transition: 'all 0.06s ease-out',
                 }}
@@ -207,7 +207,7 @@ export default function Metronome({ initialBpm = 120, onBpmChange }: MetronomePr
           fontWeight: 700, lineHeight: 1,
           color: isPlaying ? 'var(--gold-bright)' : 'var(--cream)',
           letterSpacing: '-0.03em',
-          textShadow: isPlaying ? '0 0 60px rgba(0,232,213,0.3)' : 'none',
+          textShadow: isPlaying ? '0 0 60px rgba(var(--accent3-rgb),0.3)' : 'none',
           transition: 'color 0.3s, text-shadow 0.3s',
           fontVariantNumeric: 'tabular-nums',
         }}>
@@ -249,7 +249,7 @@ export default function Metronome({ initialBpm = 120, onBpmChange }: MetronomePr
               fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.1em',
               cursor: 'pointer',
               border: `1px solid ${bpm === preset ? 'var(--gold)' : 'var(--gold-border)'}`,
-              background: bpm === preset ? 'rgba(0,196,180,0.12)' : 'transparent',
+              background: bpm === preset ? 'rgba(var(--accent2-rgb),0.12)' : 'transparent',
               color: bpm === preset ? 'var(--gold-bright)' : 'var(--cream-muted)',
               transition: 'all 0.15s',
             }}
@@ -266,7 +266,7 @@ export default function Metronome({ initialBpm = 120, onBpmChange }: MetronomePr
           fontSize: '0.9rem', fontWeight: 600, letterSpacing: '0.22em',
           textTransform: 'uppercase', cursor: 'pointer',
           border: '1px solid var(--gold-border-mid)',
-          background: 'rgba(0,196,180,0.05)', color: 'var(--cream-soft)',
+          background: 'rgba(var(--accent2-rgb),0.05)', color: 'var(--cream-soft)',
           transition: 'all 0.1s',
         }}>
           Tap
@@ -282,11 +282,11 @@ export default function Metronome({ initialBpm = 120, onBpmChange }: MetronomePr
             border: `3px solid ${isPlaying ? 'var(--red-tuning)' : 'var(--gold-bright)'}`,
             background: isPlaying
               ? 'linear-gradient(135deg, rgba(224,72,72,0.35), rgba(224,72,72,0.15))'
-              : 'linear-gradient(135deg, rgba(0,232,213,0.4), rgba(13,148,136,0.125))',
+              : 'linear-gradient(135deg, rgba(var(--accent3-rgb),0.4), rgba(var(--accent-rgb),0.125))',
             color: isPlaying ? 'var(--red-tuning)' : 'var(--gold-bright)',
             boxShadow: isPlaying
               ? '0 0 40px rgba(224,72,72,0.4), inset 0 0 20px rgba(224,72,72,0.15)'
-              : '0 0 48px rgba(0,232,213,0.45), inset 0 0 20px rgba(0,232,213,0.12)',
+              : '0 0 48px rgba(var(--accent3-rgb),0.45), inset 0 0 20px rgba(var(--accent3-rgb),0.12)',
             transition: 'all 0.2s',
             textShadow: '0 0 12px currentColor',
           }}
@@ -307,7 +307,7 @@ const nudgeBtn: React.CSSProperties = {
   width: '48px', height: '48px',
   fontSize: '1.2rem', cursor: 'pointer',
   border: '1px solid var(--gold-border-mid)',
-  background: 'rgba(0,196,180,0.08)', color: 'var(--gold-bright)',
+  background: 'rgba(var(--accent2-rgb),0.08)', color: 'var(--gold-bright)',
   display: 'flex', alignItems: 'center', justifyContent: 'center',
   transition: 'all 0.15s',
 };

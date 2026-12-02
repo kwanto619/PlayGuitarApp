@@ -477,7 +477,7 @@ export default function PdfViewerModal({ book, url, onClose }: Props) {
               display: flex; align-items: center; justify-content: space-between;
               gap: 12px; padding: 10px 14px; flex-wrap: wrap;
               border-bottom: 1px solid var(--gold-border);
-              background: rgba(13,148,136,0.05);
+              background: rgba(var(--accent-rgb),0.05);
             }
             .pdf-title { display: flex; flex-direction: column; min-width: 0; }
             .pdf-title strong {
@@ -493,7 +493,7 @@ export default function PdfViewerModal({ book, url, onClose }: Props) {
               border: 1px solid transparent; cursor: pointer;
             }
             .pdf-controls button:hover:not(:disabled) {
-              background: rgba(13,148,136,0.08); border-color: var(--gold-border);
+              background: rgba(var(--accent-rgb),0.08); border-color: var(--gold-border);
             }
             .pdf-controls button:disabled { opacity: 0.3; cursor: default; }
             .pdf-controls button.active {
@@ -536,12 +536,12 @@ export default function PdfViewerModal({ book, url, onClose }: Props) {
               color: var(--cream); opacity: 0.8;
             }
             .pdf-controls .pdf-page-cell:hover {
-              opacity: 1; background: rgba(0,196,180,0.12);
+              opacity: 1; background: rgba(var(--accent2-rgb),0.12);
               border-color: var(--gold-border);
             }
             .pdf-controls .pdf-page-cell.current {
               opacity: 1; color: var(--gold-bright);
-              background: rgba(0,196,180,0.16);
+              background: rgba(var(--accent2-rgb),0.16);
               border-color: var(--gold-border);
             }
             .pdf-search-wrap { position: relative; display: inline-flex; }
@@ -557,7 +557,7 @@ export default function PdfViewerModal({ book, url, onClose }: Props) {
             .pdf-search-row { display: flex; gap: 6px; }
             .pdf-search-input {
               flex: 1; min-width: 0; padding: 7px 10px;
-              background: rgba(13,148,136,0.06);
+              background: rgba(var(--accent-rgb),0.06);
               border: 1px solid var(--gold-border);
               border-radius: 6px; color: var(--cream);
               font: inherit; font-size: 0.82rem; outline: none;
@@ -578,7 +578,7 @@ export default function PdfViewerModal({ book, url, onClose }: Props) {
               text-align: left; border-radius: 6px;
             }
             .pdf-controls .pdf-search-hit.current {
-              background: rgba(0,196,180,0.12);
+              background: rgba(var(--accent2-rgb),0.12);
               border-color: var(--gold-border);
             }
             .pdf-search-hit-page {

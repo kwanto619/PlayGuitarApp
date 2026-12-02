@@ -60,7 +60,7 @@ export default function Comments({ songId }: { songId: string }) {
           minWidth: '26px', height: '26px', padding: '0 8px', borderRadius: '6px',
           display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
           fontSize: '0.78rem', fontWeight: 700, color: 'var(--gold-bright)',
-          background: 'rgba(13,148,136,0.1)', border: '1px solid var(--gold-border-mid)',
+          background: 'rgba(var(--accent-rgb),0.1)', border: '1px solid var(--gold-border-mid)',
         }}>
           {list.length}
         </span>
@@ -91,7 +91,7 @@ export default function Comments({ songId }: { songId: string }) {
               fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.2em',
               textTransform: 'uppercase', cursor: posting ? 'wait' : 'pointer',
               border: '1px solid var(--gold-border-mid)',
-              background: 'linear-gradient(135deg, rgba(13,148,136,0.155), rgba(13,148,136,0.035))',
+              background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.155), rgba(var(--accent-rgb),0.035))',
               color: 'var(--gold-bright)',
               opacity: !draft.trim() ? 0.5 : 1,
             }}
@@ -106,7 +106,7 @@ export default function Comments({ songId }: { songId: string }) {
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap',
           padding: '14px 16px', marginBottom: '20px',
-          border: '1px dashed var(--gold-border-mid)', background: 'rgba(13,148,136,0.04)',
+          border: '1px dashed var(--gold-border-mid)', background: 'rgba(var(--accent-rgb),0.04)',
         }}>
           <span style={{ fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.95rem', color: 'var(--cream-soft)' }}>
             You need to be signed in to post a comment.
@@ -117,7 +117,7 @@ export default function Comments({ songId }: { songId: string }) {
               fontFamily: 'var(--font-cormorant, Georgia, serif)', fontSize: '0.78rem', fontWeight: 600,
               letterSpacing: '0.18em', textTransform: 'uppercase', textDecoration: 'none',
               border: '1px solid var(--gold-border-mid)', color: 'var(--gold-bright)',
-              background: 'linear-gradient(135deg, rgba(13,148,136,0.155), rgba(13,148,136,0.035))', borderRadius: '8px',
+              background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.155), rgba(var(--accent-rgb),0.035))', borderRadius: '8px',
             }}>
               Sign in to comment
             </Link>

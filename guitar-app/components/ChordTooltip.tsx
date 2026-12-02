@@ -112,7 +112,7 @@ export default function ChordTooltip({ name, children }: ChordTooltipProps) {
             background: 'var(--bg-surface)',
             border: '1px solid var(--gold-border-mid)',
             padding: '12px 14px 10px',
-            boxShadow: '0 16px 48px rgba(23,58,54,0.18), 0 0 0 1px rgba(0,196,180,0.07)',
+            boxShadow: '0 16px 48px rgba(23,58,54,0.18), 0 0 0 1px rgba(var(--accent2-rgb),0.07)',
           }}>
             {/* Name */}
             <div style={{
@@ -121,7 +121,7 @@ export default function ChordTooltip({ name, children }: ChordTooltipProps) {
               fontSize: '1.4rem', fontWeight: 600,
               letterSpacing: '0.06em', color: 'var(--gold-bright)',
               marginBottom: '4px',
-              textShadow: '0 0 20px rgba(0,232,213,0.2)',
+              textShadow: '0 0 20px rgba(var(--accent3-rgb),0.2)',
             }}>
               {display}
             </div>

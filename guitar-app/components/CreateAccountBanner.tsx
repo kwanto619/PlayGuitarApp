@@ -29,7 +29,7 @@ export default function CreateAccountBanner() {
         {/* Soft teal glow */}
         <div style={{
           position: 'absolute', inset: 0, pointerEvents: 'none',
-          background: 'radial-gradient(ellipse 60% 120% at 15% 50%, rgba(0,196,180,0.08) 0%, transparent 65%)',
+          background: 'radial-gradient(ellipse 60% 120% at 15% 50%, rgba(var(--accent2-rgb),0.08) 0%, transparent 65%)',
         }} />
         {/* Corner accents */}
         {([
@@ -81,9 +81,9 @@ export default function CreateAccountBanner() {
               fontSize: '0.95rem', fontWeight: 600, letterSpacing: '0.22em',
               textTransform: 'uppercase',
               border: `1px solid ${hovered ? 'var(--gold)' : 'var(--gold-border-mid)'}`,
-              background: 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+              background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
               color: 'var(--gold-bright)',
-              boxShadow: hovered ? '0 0 24px rgba(0,232,213,0.18)' : 'none',
+              boxShadow: hovered ? '0 0 24px rgba(var(--accent3-rgb),0.18)' : 'none',
               transition: 'border-color 0.25s, box-shadow 0.25s',
             }}
           >

@@ -320,7 +320,7 @@ export default function Auth({ initialMode = 'signin' }: { initialMode?: Mode })
               fontSize: '1rem', fontWeight: 600, letterSpacing: '0.25em',
               textTransform: 'uppercase', cursor: loading ? 'wait' : 'pointer',
               border: '1px solid var(--gold-border-mid)',
-              background: loading ? 'transparent' : 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+              background: loading ? 'transparent' : 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
               color: loading ? 'var(--cream-muted)' : 'var(--gold-bright)',
               opacity: loading ? 0.6 : 1, transition: 'all 0.2s',
             }}

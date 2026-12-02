@@ -157,7 +157,7 @@ export default function MusicBooksLibrary() {
           background: transparent; color: var(--gold-bright);
           border: 1px solid var(--gold-border); font-size: 0.85rem;
         }
-        .mb-upload:hover:not(:disabled) { background: rgba(13,148,136,0.08); }
+        .mb-upload:hover:not(:disabled) { background: rgba(var(--accent-rgb),0.08); }
         .mb-upload:disabled { opacity: 0.5; cursor: default; }
         .mb-err {
           color: #ff6b6b; font-size: 0.82rem; margin: 0 0 16px;

@@ -230,10 +230,10 @@ export default function ScalesBoard({ defaultScale = 'minor-pentatonic', default
                     textTransform: 'uppercase', cursor: 'pointer',
                     border: `1px solid ${active ? 'var(--gold-bright)' : 'var(--gold-border-mid)'}`,
                     background: active
-                      ? 'linear-gradient(135deg, rgba(0,232,213,0.22), rgba(0,196,180,0.08))'
-                      : 'rgba(0,196,180,0.05)',
+                      ? 'linear-gradient(135deg, rgba(var(--accent3-rgb),0.22), rgba(var(--accent2-rgb),0.08))'
+                      : 'rgba(var(--accent2-rgb),0.05)',
                     color: active ? 'var(--gold-bright)' : 'var(--cream)',
-                    boxShadow: active ? '0 0 14px rgba(0,232,213,0.25)' : 'none',
+                    boxShadow: active ? '0 0 14px rgba(var(--accent3-rgb),0.25)' : 'none',
                     transition: 'all 0.15s',
                   }}
                 >
@@ -260,7 +260,7 @@ export default function ScalesBoard({ defaultScale = 'minor-pentatonic', default
                     fontSize: '0.86rem', fontWeight: 700,
                     cursor: 'pointer',
                     border: `1px solid ${active ? 'var(--gold-bright)' : 'var(--gold-border-mid)'}`,
-                    background: active ? 'rgba(0,232,213,0.18)' : 'rgba(0,196,180,0.04)',
+                    background: active ? 'rgba(var(--accent3-rgb),0.18)' : 'rgba(var(--accent2-rgb),0.04)',
                     color: active ? 'var(--gold-bright)' : 'var(--cream)',
                     transition: 'all 0.12s',
                   }}
@@ -321,9 +321,9 @@ export default function ScalesBoard({ defaultScale = 'minor-pentatonic', default
                 fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.18em',
                 textTransform: 'uppercase', cursor: playingScale ? 'default' : 'pointer',
                 border: '1px solid var(--gold-bright)',
-                background: 'linear-gradient(135deg, rgba(0,232,213,0.25), rgba(0,196,180,0.1))',
+                background: 'linear-gradient(135deg, rgba(var(--accent3-rgb),0.25), rgba(var(--accent2-rgb),0.1))',
                 color: 'var(--gold-bright)',
-                boxShadow: '0 0 16px rgba(0,232,213,0.3)',
+                boxShadow: '0 0 16px rgba(var(--accent3-rgb),0.3)',
                 opacity: playingScale ? 0.6 : 1,
               }}
             >
@@ -338,7 +338,7 @@ export default function ScalesBoard({ defaultScale = 'minor-pentatonic', default
         display: 'flex', gap: '18px', flexWrap: 'wrap',
         padding: '10px 14px', marginBottom: '14px',
         border: '1px solid var(--gold-border-mid)',
-        background: 'rgba(0,196,180,0.04)',
+        background: 'rgba(var(--accent2-rgb),0.04)',
       }}>
         <Stat label="Key" value={`${NOTES[rootIdx]} ${scale.label}`} />
         <Stat label="Notes" value={scale.intervals.map((iv) => NOTES[(rootIdx + iv) % 12]).join(' · ')} />
@@ -451,13 +451,13 @@ export default function ScalesBoard({ defaultScale = 'minor-pentatonic', default
                   <circle
                     cx={cx} cy={cy}
                     r={playing ? 15 : 13}
-                    fill={isRoot ? 'var(--gold-bright)' : 'rgba(0,196,180,0.22)'}
+                    fill={isRoot ? 'var(--gold-bright)' : 'rgba(var(--accent2-rgb),0.22)'}
                     stroke={isRoot ? 'var(--gold-bright)' : 'var(--gold)'}
                     strokeWidth={isRoot ? 0 : 1.5}
                     style={{
                       filter: playing
-                        ? 'drop-shadow(0 0 12px rgba(0,232,213,0.95))'
-                        : isRoot ? 'drop-shadow(0 0 6px rgba(0,232,213,0.5))' : 'none',
+                        ? 'drop-shadow(0 0 12px rgba(var(--accent3-rgb),0.95))'
+                        : isRoot ? 'drop-shadow(0 0 6px rgba(var(--accent3-rgb),0.5))' : 'none',
                       transition: 'r 0.12s, filter 0.12s',
                     }}
                   />
@@ -487,7 +487,7 @@ export default function ScalesBoard({ defaultScale = 'minor-pentatonic', default
         fontSize: '0.78rem', color: 'var(--cream)', letterSpacing: '0.04em',
       }}>
         <LegendItem color="var(--gold-bright)" glow label={`Root (${NOTES[rootIdx]})`} />
-        <LegendItem color="rgba(0,196,180,0.22)" bordered label="Scale tone — click to play" />
+        <LegendItem color="rgba(var(--accent2-rgb),0.22)" bordered label="Scale tone — click to play" />
         {showBoxes && activeBox !== null && (
           <span style={{ color: 'var(--cream-soft)' }}>
             Numbers below the fretboard = which fret to press, ascending from low E → high e, then back down.
@@ -586,7 +586,7 @@ function LegendItem({ color, glow, bordered, label }: { color: string; glow?: bo
         display: 'inline-block', width: 14, height: 14, borderRadius: '50%',
         background: color,
         border: bordered ? '1.5px solid var(--gold)' : 'none',
-        boxShadow: glow ? '0 0 8px rgba(0,232,213,0.6)' : 'none',
+        boxShadow: glow ? '0 0 8px rgba(var(--accent3-rgb),0.6)' : 'none',
       }} />
       {label}
     </span>
@@ -603,10 +603,10 @@ function boxBtnActive(active: boolean): React.CSSProperties {
   return {
     border: `1px solid ${active ? 'var(--gold-bright)' : 'var(--gold-border-mid)'}`,
     background: active
-      ? 'linear-gradient(135deg, rgba(0,232,213,0.22), rgba(0,196,180,0.08))'
-      : 'rgba(0,196,180,0.05)',
+      ? 'linear-gradient(135deg, rgba(var(--accent3-rgb),0.22), rgba(var(--accent2-rgb),0.08))'
+      : 'rgba(var(--accent2-rgb),0.05)',
     color: active ? 'var(--gold-bright)' : 'var(--cream)',
-    boxShadow: active ? '0 0 12px rgba(0,232,213,0.2)' : 'none',
+    boxShadow: active ? '0 0 12px rgba(var(--accent3-rgb),0.2)' : 'none',
   };
 }
 

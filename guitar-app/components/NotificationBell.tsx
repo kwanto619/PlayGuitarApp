@@ -115,7 +115,7 @@ export default function NotificationBell() {
                   <div style={{
                     padding: '12px 14px',
                     borderBottom: '1px solid var(--gold-border)',
-                    background: n.readAt ? 'transparent' : 'rgba(0,196,180,0.05)',
+                    background: n.readAt ? 'transparent' : 'rgba(var(--accent2-rgb),0.05)',
                     display: 'flex', flexDirection: 'column', gap: '2px',
                   }}>
                     <div style={{ fontSize: '0.92rem', color: 'var(--cream-soft)', fontFamily: 'var(--font-cormorant, Georgia, serif)' }}>

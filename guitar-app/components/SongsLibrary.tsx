@@ -79,7 +79,7 @@ function LangToggle({ value, onChange }: { value: 'greek' | 'english'; onChange:
             fontSize: '0.9rem', letterSpacing: '0.15em', textTransform: 'uppercase',
             cursor: 'pointer', border: 'none',
             borderRight: i === 0 ? '1px solid var(--gold-border)' : 'none',
-            background: value === lang ? 'linear-gradient(135deg, rgba(0,196,180,0.2), rgba(0,196,180,0.08))' : 'transparent',
+            background: value === lang ? 'linear-gradient(135deg, rgba(var(--accent2-rgb),0.2), rgba(var(--accent2-rgb),0.08))' : 'transparent',
             color: value === lang ? 'var(--gold-bright)' : 'var(--cream-muted)',
             transition: 'all 0.15s',
           }}
@@ -103,7 +103,7 @@ function PrimaryBtn({ onClick, children, danger = false }: { onClick: () => void
         border: danger ? '1px solid rgba(224,72,72,0.45)' : '1px solid var(--gold-border-mid)',
         background: danger
           ? 'linear-gradient(135deg, rgba(224,72,72,0.12), rgba(224,72,72,0.06))'
-          : 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+          : 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
         color: danger ? 'var(--red-tuning)' : 'var(--gold-bright)',
         transition: 'all 0.18s', whiteSpace: 'nowrap' as const,
       }}
@@ -234,7 +234,7 @@ export default function SongsLibrary() {
               letterSpacing: '0.16em', textTransform: 'uppercase',
               cursor: 'pointer', whiteSpace: 'nowrap',
               border: '1px solid var(--gold-border-mid)',
-              background: 'linear-gradient(135deg, rgba(13,148,136,0.16), rgba(13,148,136,0.04))',
+              background: 'linear-gradient(135deg, rgba(var(--accent-rgb),0.16), rgba(var(--accent-rgb),0.04))',
               color: 'var(--gold-bright)', transition: 'all 0.18s',
             }}
           >
@@ -296,7 +296,7 @@ export default function SongsLibrary() {
                     cursor: 'pointer', border: 'none',
                     borderRight: i < 2 ? '1px solid var(--gold-border)' : 'none',
                     transition: 'all 0.15s',
-                    background: isActive ? 'linear-gradient(135deg, rgba(0,196,180,0.2), rgba(0,196,180,0.08))' : 'transparent',
+                    background: isActive ? 'linear-gradient(135deg, rgba(var(--accent2-rgb),0.2), rgba(var(--accent2-rgb),0.08))' : 'transparent',
                     color: isActive ? 'var(--gold-bright)' : 'var(--cream-muted)',
                     fontWeight: isActive ? 600 : 400,
                     minHeight: '44px', whiteSpace: 'nowrap',
@@ -455,7 +455,7 @@ export default function SongsLibrary() {
                 style={{
                   width: '36px', height: '36px', cursor: 'pointer',
                   border: `1px solid ${p === safePage ? 'var(--gold)' : 'var(--gold-border)'}`,
-                  background: p === safePage ? 'rgba(0,196,180,0.15)' : 'transparent',
+                  background: p === safePage ? 'rgba(var(--accent2-rgb),0.15)' : 'transparent',
                   color: p === safePage ? 'var(--gold-bright)' : 'var(--cream-muted)',
                   fontSize: '0.85rem', fontWeight: p === safePage ? 700 : 400,
                   transition: 'all 0.15s',
@@ -566,7 +566,7 @@ export function SongCard({ song, onClick, onDelete, showRating, onArtistClick }:
               style={{
                 padding: '2px 10px',
                 border: '1px solid var(--gold-border-mid)',
-                background: 'rgba(0,196,180,0.08)',
+                background: 'rgba(var(--accent2-rgb),0.08)',
                 fontFamily: 'var(--font-cormorant, Georgia, serif)',
                 fontSize: '0.85rem', fontWeight: 600,
                 color: 'var(--gold)', letterSpacing: '0.04em',
