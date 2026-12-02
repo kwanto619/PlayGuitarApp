@@ -342,6 +342,13 @@ export const loadPlaylists = async (): Promise<Playlist[]> => {
   return attachPlaylistUsernames(data as PlaylistRow[]);
 };
 
+/** Ordered song ids of one playlist (for the song page's previous/next strip). */
+export const loadPlaylistSongIds = async (id: string): Promise<string[]> => {
+  const { data, error } = await supabase.from('playlists').select('song_ids').eq('id', id).maybeSingle();
+  if (error || !data) return [];
+  return (data.song_ids as string[] | null) ?? [];
+};
+
 export const loadPlaylistsByUser = async (userId: string): Promise<Playlist[]> => {
   const { data, error } = await supabase.from('playlists').select('*').eq('user_id', userId).order('created_at', { ascending: false });
   if (error) { console.error('loadPlaylistsByUser:', error); return []; }

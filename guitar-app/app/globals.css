@@ -237,6 +237,63 @@ button, input, textarea, select {
   }
 }
 
+/* Song page: previous / next song strip (sits under the top bar) */
+.song-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  margin-bottom: 28px;
+}
+.song-nav-btn {
+  display: flex; align-items: center; gap: 12px;
+  min-width: 0; max-width: 380px;
+  padding: 8px 14px;
+  border: 1px solid var(--gold-border);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--cream);
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.song-nav-btn:hover {
+  border-color: var(--gold);
+  background: rgba(13,148,136,0.06);
+}
+.song-nav-prev { justify-self: start; }
+.song-nav-next { justify-self: end; text-align: right; }
+.song-nav-arrow {
+  flex: 0 0 auto;
+  font-size: 1.9rem; line-height: 1; font-weight: 300;
+  color: var(--gold-bright);
+}
+.song-nav-text { display: flex; flex-direction: column; min-width: 0; }
+.song-nav-label {
+  font-family: var(--font-cormorant, Georgia, serif);
+  font-size: 0.58rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--gold-dim);
+}
+.song-nav-title,
+.song-nav-artist {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.song-nav-title { font-size: 0.95rem; font-weight: 700; color: var(--gold-bright); }
+.song-nav-artist { font-size: 0.78rem; font-style: italic; color: var(--cream-muted); }
+.song-nav-count {
+  font-family: var(--font-cormorant, Georgia, serif);
+  font-size: 0.72rem; letter-spacing: 0.2em;
+  color: var(--cream-muted);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .song-nav { gap: 8px; margin-bottom: 20px; min-height: 52px; }
+  .song-nav-btn { padding: 7px 10px; gap: 8px; }
+  .song-nav-artist { display: none; }
+  .song-nav-title { font-size: 0.85rem; }
+  .song-nav-arrow { font-size: 1.6rem; }
+}
+
 /* Playlist row: stable two-row layout on narrow screens */
 .playlist-row {
   display: grid;

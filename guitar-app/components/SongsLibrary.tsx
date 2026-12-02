@@ -10,8 +10,9 @@ import Flag from './Flag';
 import RatingStars from './RatingStars';
 import { useRatings } from '@/lib/useRatings';
 
+import { filterAndSortSongs, SONGS_PAGE_SIZE, type SortKey } from '@/lib/songOrder';
+
 type PlayCounts = Record<string, number>;
-type SortKey = 'newest' | 'oldest' | 'rating' | 'watched';
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'newest',  label: 'Newest first' },
   { value: 'oldest',  label: 'Oldest first' },
@@ -138,7 +139,7 @@ export default function SongsLibrary() {
   const { summaryOf } = useRatings();
   const initialPage = parseInt(searchParams.get('page') || '1', 10);
   const [page,           setPage]           = useState(initialPage);
-  const PAGE_SIZE = 20;
+  const PAGE_SIZE = SONGS_PAGE_SIZE;
 
   // Load this user's view counts from the DB (cross-device) on mount.
   useEffect(() => { loadPlayCounts().then(setPlayCounts); }, []);
@@ -206,29 +207,9 @@ export default function SongsLibrary() {
     } catch { alert('Failed to delete song. Please try again.'); }
   };
 
-  const filteredSongs = songs.filter((s) => {
-    if (languageFilter !== 'all' && s.language !== languageFilter) return false;
-    if (search.trim()) {
-      const q = search.trim().toLowerCase();
-      return s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q);
-    }
-    return true;
-  });
-
-  const byNewest = (a: Song, b: Song) => (b.createdAt ?? '').localeCompare(a.createdAt ?? '');
-  const sortedSongs = [...filteredSongs].sort((a, b) => {
-    switch (sort) {
-      case 'oldest':  return (a.createdAt ?? '').localeCompare(b.createdAt ?? '');
-      // Ties fall back to newest so ordering is stable & meaningful.
-      case 'rating': {
-        // Community average first, then vote count, then recency.
-        const ra = summaryOf(a.id), rb = summaryOf(b.id);
-        return (rb?.avg ?? 0) - (ra?.avg ?? 0) || (rb?.count ?? 0) - (ra?.count ?? 0) || byNewest(a, b);
-      }
-      case 'watched': return (playCounts[b.id] ?? 0) - (playCounts[a.id] ?? 0) || byNewest(a, b);
-      default:        return byNewest(a, b);
-    }
-  });
+  const sortedSongs = filterAndSortSongs(
+    songs, { lang: languageFilter, q: search, sort }, summaryOf, playCounts,
+  );
 
   const totalPages  = Math.max(1, Math.ceil(sortedSongs.length / PAGE_SIZE));
   const safePage    = Math.min(page, totalPages);
@@ -373,7 +354,7 @@ export default function SongsLibrary() {
           {languageFilter === 'all' ? 'All Songs' : languageFilter === 'greek' ? 'Greek Songs' : 'English Songs'}
         </h3>
         <span style={{ fontSize: '0.8rem', letterSpacing: '0.2em', color: 'var(--cream-muted)', textTransform: 'uppercase' }}>
-          ({filteredSongs.length})
+          ({sortedSongs.length})
         </span>
 
         {/* Sort control */}

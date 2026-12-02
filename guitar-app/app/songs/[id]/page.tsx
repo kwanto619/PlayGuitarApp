@@ -19,6 +19,7 @@ import Flag from '@/components/Flag';
 import RatingStars from '@/components/RatingStars';
 import SongToolbar from '@/components/SongToolbar';
 import SongSuggestions from '@/components/SongSuggestions';
+import SongNeighbors from '@/components/SongNeighbors';
 
 // ── Shared style helpers ────────────────────────────────────────────────────
 const labelStyle: React.CSSProperties = {
@@ -114,6 +115,12 @@ const scrollNudge: React.CSSProperties = {
 // ── Page component ──────────────────────────────────────────────────────────
 export default function SongPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  // Keyed so previous/next navigation starts each song fresh (transpose,
+  // edit mode, fullscreen, video input…) instead of carrying state over.
+  return <SongView key={id} id={id} />;
+}
+
+function SongView({ id }: { id: string }) {
   const router = useRouter();
   const { user } = useAuth();
   const searchParams = useSearchParams();
@@ -397,8 +404,11 @@ export default function SongPage({ params }: { params: Promise<{ id: string }> }
       {/* ── Content ── */}
       <div style={{
         maxWidth: '1280px', margin: '0 auto',
-        padding: 'clamp(40px, 6vw, 72px) clamp(20px, 4vw, 48px)',
+        padding: editMode
+          ? 'clamp(40px, 6vw, 72px) clamp(20px, 4vw, 48px)'
+          : '16px clamp(20px, 4vw, 48px) clamp(40px, 6vw, 72px)',
       }}>
+        {!editMode && <SongNeighbors songId={id} />}
         {editMode ? (
           /* ── Edit form ── */
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
